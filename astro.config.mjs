@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const siteUrl = process.env.SITE_URL || 'https://rahmat-ilyas.github.io';
+const siteUrl = process.env.SITE_URL || 'https://rahmat-ilyas.my.id';
 
 export default defineConfig({
   site: siteUrl,

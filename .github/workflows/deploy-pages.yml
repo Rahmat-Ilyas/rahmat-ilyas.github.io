@@ -2,7 +2,7 @@ name: Deploy Personal Site to GitHub Pages
 
 on:
   push:
-    branches: ["master"]
+    branches: ["master", "feat/portfolio-v2"]
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
 
       - name: Build static site
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://rahmat-ilyas.github.io' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://rahmat-ilyas.my.id' }}
         run: npm run build
 
       - name: Upload artifact

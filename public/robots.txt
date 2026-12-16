@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rahmat-ilyas.github.io/sitemap-index.xml
+Sitemap: https://rahmat-ilyas.my.id/sitemap-index.xml

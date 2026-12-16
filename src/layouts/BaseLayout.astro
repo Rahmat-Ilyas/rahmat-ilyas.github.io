@@ -25,7 +25,7 @@ const resolvedDescription = description ?? profile.coreConcept;
 
 const fullTitle =
   title === profile.name ? `${profile.name} — ${ui.siteTitleSuffix}` : `${title} — ${profile.name}`;
-const siteOrigin = Astro.site ?? new URL('https://rahmat-ilyas.github.io');
+const siteOrigin = Astro.site ?? new URL('https://rahmat-ilyas.my.id');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const enAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'en'), siteOrigin).toString();
 const idAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'id'), siteOrigin).toString();
