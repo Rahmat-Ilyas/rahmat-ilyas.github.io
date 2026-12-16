@@ -14,6 +14,7 @@ import {
   getPublicJournal,
 } from '@/lib/content';
 import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+import identityCard from '@/data/identity-card.json';
 
 interface Props {
   lang?: Locale;
@@ -31,6 +32,13 @@ const initiatives = await getPublicInitiatives(lang);
 const featuredInitiatives = initiatives.filter((item) => item.data.featured).slice(0, 3);
 const journalEntries = await getPublicJournal(lang);
 const recentJournal = journalEntries.slice(0, 3);
+
+const photoSrc = identityCard.photo?.trim();
+const photoAlt = identityCard.photoAlt?.trim() || profile.name;
+const monogram = identityCard.monogram?.trim() || 'RI';
+const locationLabel = identityCard.locationLabel?.trim() || 'Makassar · Indonesia';
+const buildTech = identityCard.buildTech?.trim() || 'Laravel · Vue.js · MySQL';
+const thinkDetail = identityCard.thinkDetail?.trim() || 'Systems Thinking';
 
 const highlightedExploration = [
   explorationTopics.find((t) => t.slug === 'ai-and-intelligent-systems'),
@@ -72,13 +80,26 @@ const highlightedExploration = [
         </div>
       </div>
       <aside class="identity-panel" aria-label={ui.home.identityPanelAria}>
-        <div class="identity-monogram" aria-hidden="true">RI<span>.</span></div>
+        {photoSrc ? (
+          <figure class="identity-photo-wrap">
+            <img
+              src={photoSrc}
+              alt={photoAlt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="identity-photo"
+            />
+          </figure>
+        ) : (
+          <div class="identity-monogram" aria-hidden="true">{monogram}<span>.</span></div>
+        )}
         <div class="identity-rule"></div>
-        <p class="text-xs uppercase tracking-wider font-mono text-accent">Makassar · Indonesia</p>
+        <p class="text-xs uppercase tracking-wider font-mono text-accent">{locationLabel}</p>
         <div class="mt-5 grid gap-4">
-          <a class="identity-link" href={localizePath('/expertise', lang)}><span>{ui.home.identityLinks.buildLabel}</span><small>Laravel · Vue.js · MySQL</small></a>
+          <a class="identity-link" href={localizePath('/expertise', lang)}><span>{ui.home.identityLinks.buildLabel}</span><small>{buildTech}</small></a>
           <a class="identity-link" href={localizePath('/exploration', lang)}><span>{ui.home.identityLinks.exploreLabel}</span><small>{ui.home.identityLinks.exploreDetail}</small></a>
-          <a class="identity-link" href={localizePath('/about#how-i-think', lang)}><span>{ui.home.identityLinks.thinkLabel}</span><small>Systems Thinking</small></a>
+          <a class="identity-link" href={localizePath('/about#how-i-think', lang)}><span>{ui.home.identityLinks.thinkLabel}</span><small>{thinkDetail}</small></a>
         </div>
       </aside>
     </div>

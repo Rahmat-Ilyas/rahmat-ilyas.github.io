@@ -7,6 +7,35 @@ settings:
     merge: true
 
 content:
+  - name: identity-card
+    label: "Kartu Identitas & Foto Profil (Beranda)"
+    type: file
+    path: src/data/identity-card.json
+    fields:
+      - name: photo
+        label: Foto Profil (Kosongkan untuk tampilkan monogram RI.)
+        type: image
+      - name: photoAlt
+        label: Teks Alternatif (Alt) Foto
+        type: string
+        default: Rahmat Ilyas
+      - name: monogram
+        label: Teks Monogram (saat foto kosong)
+        type: string
+        default: RI
+      - name: locationLabel
+        label: Label Lokasi
+        type: string
+        default: "Makassar · Indonesia"
+      - name: buildTech
+        label: Ringkasan Stack Utama
+        type: string
+        default: "Laravel · Vue.js · MySQL"
+      - name: thinkDetail
+        label: Ringkasan Pendekatan
+        type: string
+        default: Systems Thinking
+
   - name: journal-id
     label: "Jurnal (Bahasa Indonesia)"
     type: collection
