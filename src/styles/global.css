@@ -277,8 +277,9 @@
 
 /* Editorial identity and evidence */
 .identity-panel { padding: clamp(1.5rem, 4vw, 2.75rem); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-.identity-photo-wrap { margin: 0; border: 1px solid var(--border-subtle); background: var(--bg-elevated); overflow: hidden; }
-.identity-photo { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 15rem; object-fit: cover; object-position: center 20%; }
+.identity-header { display: flex; align-items: center; gap: 1.125rem; }
+.identity-photo-wrap { margin: 0; width: 5.5rem; height: 5.5rem; flex-shrink: 0; padding: 3px; border-radius: 9999px; border: 1px solid var(--border-strong); background: var(--bg-canvas); }
+.identity-photo { display: block; width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; object-position: center 15%; }
 .identity-monogram { font: 500 clamp(4rem, 9vw, 7rem)/.95 var(--font-serif); letter-spacing: -.09em; color: var(--text-primary); }
 .identity-monogram span { color: var(--accent-primary); }
 .identity-rule { height: 1px; background: var(--border-strong); margin: 1.5rem 0; }

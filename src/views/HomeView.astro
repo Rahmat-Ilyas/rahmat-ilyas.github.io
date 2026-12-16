@@ -81,22 +81,30 @@ const highlightedExploration = [
       </div>
       <aside class="identity-panel" aria-label={ui.home.identityPanelAria}>
         {photoSrc ? (
-          <figure class="identity-photo-wrap">
-            <img
-              src={photoSrc}
-              alt={photoAlt}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              class="identity-photo"
-            />
-          </figure>
+          <div class="identity-header">
+            <figure class="identity-photo-wrap">
+              <img
+                src={photoSrc}
+                alt={photoAlt}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="identity-photo"
+              />
+            </figure>
+            <div class="min-w-0">
+              <p class="font-serif text-xl font-medium text-ink leading-tight">{profile.name}</p>
+              <p class="mt-1.5 text-xs uppercase tracking-wider font-mono text-accent">{locationLabel}</p>
+            </div>
+          </div>
         ) : (
-          <div class="identity-monogram" aria-hidden="true">{monogram}<span>.</span></div>
+          <>
+            <div class="identity-monogram" aria-hidden="true">{monogram}<span>.</span></div>
+            <p class="mt-3 text-xs uppercase tracking-wider font-mono text-accent">{locationLabel}</p>
+          </>
         )}
         <div class="identity-rule"></div>
-        <p class="text-xs uppercase tracking-wider font-mono text-accent">{locationLabel}</p>
-        <div class="mt-5 grid gap-4">
+        <div class="grid gap-4">
           <a class="identity-link" href={localizePath('/expertise', lang)}><span>{ui.home.identityLinks.buildLabel}</span><small>{buildTech}</small></a>
           <a class="identity-link" href={localizePath('/exploration', lang)}><span>{ui.home.identityLinks.exploreLabel}</span><small>{ui.home.identityLinks.exploreDetail}</small></a>
           <a class="identity-link" href={localizePath('/about#how-i-think', lang)}><span>{ui.home.identityLinks.thinkLabel}</span><small>{thinkDetail}</small></a>
