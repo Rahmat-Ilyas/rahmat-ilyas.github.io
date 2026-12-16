@@ -250,3 +250,17 @@
   border-top: 1px solid var(--border-subtle);
   margin-block: 2.25rem;
 }
+
+/* Editorial identity and evidence */
+.identity-panel { padding: clamp(1.5rem, 4vw, 2.75rem); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.identity-monogram { font: 500 clamp(4rem, 9vw, 7rem)/.95 var(--font-serif); letter-spacing: -.09em; color: var(--text-primary); }
+.identity-monogram span { color: var(--accent-primary); }
+.identity-rule { height: 1px; background: var(--border-strong); margin: 1.5rem 0; }
+.identity-link { display: flex; flex-direction: column; gap: .2rem; padding-block: .25rem; color: var(--text-primary); text-decoration: none; }
+.identity-link span { font-family: var(--font-serif); font-size: 1.25rem; }
+.identity-link small { color: var(--text-secondary); font-size: .8rem; }
+.identity-link:hover span { color: var(--accent-primary); text-decoration: underline; }
+.project-label { font-family: var(--font-serif); font-size: 1.65rem; color: var(--accent-primary); overflow-wrap: anywhere; }
+[id] { scroll-margin-top: 5rem; }
+.case-flow { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
+.case-flow-step { padding: 1rem; border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: .875rem; color: var(--text-primary); }

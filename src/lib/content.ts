@@ -91,3 +91,17 @@ export function getInitiativeKindLabels(lang: Locale): Record<InitiativeEntry['d
 
 export const journalFormatLabels = journalFormatLabelsMap.en;
 export const initiativeKindLabels = initiativeKindLabelsMap.en;
+
+/** Only advertise translated detail pages that will actually be generated. */
+export async function getAvailableLocales(pathname: string): Promise<Locale[]> {
+  const normalized = pathname.replace(/^\/(en|id)(?=\/|$)/, '').replace(/\/+$/, '');
+  const match = normalized.match(/^\/(initiatives|journal)\/([^/]+)$/);
+  if (!match) return ['id', 'en'];
+  const [, collection, slug] = match;
+  const locales: Locale[] = ['id', 'en'];
+  const results = await Promise.all(locales.map(async (lang) => {
+    const entries = collection === 'initiatives' ? await getPublicInitiatives(lang) : await getPublicJournal(lang);
+    return entries.some((entry) => getEntrySlug(entry) === slug);
+  }));
+  return locales.filter((_, index) => results[index]);
+}

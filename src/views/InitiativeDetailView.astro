@@ -23,6 +23,13 @@ const kindLabels = getInitiativeKindLabels(lang);
 const explorationTopics = getExplorationTopics(lang);
 const { Content } = await render(entry);
 
+const flowBySlug: Record<string, string[]> = {
+  'technest-commerce-and-reseller-systems': lang === 'id' ? ['Layanan web', 'RESTful API', 'Aplikasi mobile'] : ['Web service', 'RESTful API', 'Mobile application'],
+  'emonev-afila-media-karya': lang === 'id' ? ['Data satuan kerja', 'Pelaporan otomatis', 'Ringkasan evaluasi'] : ['Unit data', 'Automated reporting', 'Evaluation summaries'],
+  'siamik-iain-sorong': lang === 'id' ? ['Pendaftaran mahasiswa', 'Data akademik', 'Dashboard administrasi'] : ['Student registration', 'Academic data', 'Administration dashboard'],
+  'smart-school-spektrum': lang === 'id' ? ['Data sekolah & guru', 'Integrasi API internal', 'Pengelolaan data'] : ['School & teacher data', 'Internal API integration', 'Data management'],
+};
+const flow = flowBySlug[getEntrySlug(entry)];
 const connectedTopics = explorationTopics.filter((t) =>
   entry.data.relatedTopics.includes(t.slug)
 );
@@ -78,15 +85,14 @@ const connectedJournal = allJournal.filter((j) =>
 
       <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div class="lg:col-span-8">
-          {entry.data.placeholderNotice && (
-            <div class="mb-8 p-4 border border-border bg-surface/60 text-xs sm:text-sm text-ink-secondary">
-              <span class="font-mono uppercase tracking-wider text-accent mr-2">
-                {ui.initiatives.editorialNoteLabel}
-              </span>
-              {entry.data.placeholderNotice}
-            </div>
+          {flow && (
+            <figure class="mb-8">
+              <figcaption class="mb-3 text-sm text-ink-secondary">{lang === 'id' ? 'Gambaran alur konseptual (bukan diagram arsitektur produksi)' : 'Conceptual workflow (not a production architecture diagram)'}</figcaption>
+              <ol class="case-flow">
+                {flow.map((step, index) => <li class="case-flow-step"><span class="font-mono text-xs text-accent block mb-2">{String(index + 1).padStart(2, '0')}</span>{step}</li>)}
+              </ol>
+            </figure>
           )}
-
           <div class="prose-editorial">
             <Content />
           </div>
@@ -100,7 +106,7 @@ const connectedJournal = allJournal.filter((j) =>
                 {entry.data.evidence.map((ev) => (
                   <li class="text-sm">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="font-medium text-ink">{ev.label}</span>
+                      {ev.url ? <a class="font-medium text-accent underline" href={ev.url} target="_blank" rel="noopener noreferrer">{ev.label}</a> : <span class="font-medium text-ink">{ev.label}</span>}
                       <span class="font-mono text-[0.65rem] uppercase text-accent">{ev.type}</span>
                     </div>
                     <p class="mt-1 text-xs sm:text-sm text-ink-secondary leading-relaxed">

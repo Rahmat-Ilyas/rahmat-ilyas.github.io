@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import { getProfile } from '@/data/profile';
 import { getAlternatePath, getUi, type Locale } from '@/lib/i18n';
+import { getAvailableLocales } from '@/lib/content';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 
@@ -27,6 +28,8 @@ const fullTitle =
   title === profile.name ? `${profile.name} — ${ui.siteTitleSuffix}` : `${title} — ${profile.name}`;
 const siteOrigin = Astro.site ?? new URL('https://rahmat-ilyas.my.id');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const availableLocales = await getAvailableLocales(Astro.url.pathname);
+const socialImage = new URL('/social-card.png', siteOrigin).toString();
 const enAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'en'), siteOrigin).toString();
 const idAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'id'), siteOrigin).toString();
 
@@ -67,19 +70,24 @@ const personJsonLd = {
     <meta name="description" content={resolvedDescription} />
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="id" href={idAlternateUrl} />
-    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
-    <link rel="alternate" hreflang="x-default" href={idAlternateUrl} />
+    {availableLocales.includes("id") && <link rel="alternate" hreflang="id" href={idAlternateUrl} />}
+    {availableLocales.includes("en") && <link rel="alternate" hreflang="en" href={enAlternateUrl} />}
+    {availableLocales.includes("id") && <link rel="alternate" hreflang="x-default" href={idAlternateUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rahmat Ilyas — Work, exploration and personal growth" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:creator" content="@rahmat_ryuu" />
@@ -89,10 +97,10 @@ const personJsonLd = {
 
   <body>
     <a href="#main-content" class="skip-link">{ui.common.skipToContent}</a>
-    <SiteHeader lang={lang} />
+    <SiteHeader lang={lang} availableLocales={availableLocales} />
     <main id="main-content" class="flex-1">
       <slot />
     </main>
-    <SiteFooter lang={lang} />
+    <SiteFooter lang={lang} availableLocales={availableLocales} />
   </body>
 </html>

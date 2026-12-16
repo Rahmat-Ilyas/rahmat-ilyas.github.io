@@ -3,9 +3,10 @@ import { getAlternatePath, getUi, type Locale } from '@/lib/i18n';
 
 interface Props {
   lang?: Locale;
+  availableLocales?: Locale[];
 }
 
-const { lang = 'id' } = Astro.props;
+const { lang = 'id', availableLocales = ['id', 'en'] } = Astro.props;
 const ui = getUi(lang);
 const currentPath = Astro.url.pathname;
 
@@ -17,7 +18,7 @@ const enHref = getAlternatePath(currentPath, 'en');
   aria-label={ui.languageToggle.label}
   class="inline-flex items-center border border-border rounded overflow-hidden text-xs font-mono"
 >
-  <a
+  {availableLocales.includes("id") && <a
     href={idHref}
     hreflang="id"
     aria-current={lang === 'id' ? 'true' : undefined}
@@ -29,9 +30,9 @@ const enHref = getAlternatePath(currentPath, 'en');
     ]}
   >
     ID
-  </a>
-  <span class="w-px h-4 bg-border" aria-hidden="true"></span>
-  <a
+  </a>}
+  {availableLocales.length === 2 && <span class="w-px h-4 bg-border" aria-hidden="true"></span>}
+  {availableLocales.includes("en") && <a
     href={enHref}
     hreflang="en"
     aria-current={lang === 'en' ? 'true' : undefined}
@@ -43,5 +44,5 @@ const enHref = getAlternatePath(currentPath, 'en');
     ]}
   >
     EN
-  </a>
+  </a>}
 </nav>

@@ -2,7 +2,7 @@ name: Deploy Personal Site to GitHub Pages
 
 on:
   push:
-    branches: ["master", "feat/portfolio-v2"]
+    branches: ["feat/portfolio-v2"]
   workflow_dispatch:
 
 permissions:
@@ -38,12 +38,22 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://rahmat-ilyas.my.id' }}
         run: npm run build
 
+      - name: Smoke test generated pages
+        run: |
+          test -s dist/index.html
+          test -s dist/en/index.html
+          test -s dist/social-card.png
+          test -s dist/sitemap-index.xml
+          test -s dist/CNAME
+          grep -q 'id="selected-work"' dist/index.html
+          grep -q 'og:image' dist/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.ref == 'refs/heads/feat/portfolio-v2'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -38,8 +38,8 @@ npm run build
 
 ### 1. Publishing or Drafting Journal Entries & Initiatives
 Every `.mdx` file in `src/content/initiatives/` and `src/content/journal/` supports `publicationState`:
-- `private` — Kept in Git only; excluded from listings and static pages.
-- `draft` — Work in progress; excluded from listings and static pages.
+- `private` — Excluded from listings and static pages, **not confidential**: every committed file in this public repository is publicly readable, including history. Keep sensitive/private notes outside this repo.
+- `draft` — Work in progress; excluded from listings and static pages. Default for new entries.
 - `published` — Live on the site.
 - `archived` — Still accessible when historical preservation is desired.
 
@@ -56,6 +56,6 @@ Use matching `slug` / `id` strings in `relatedTopics`, `relatedInitiatives`, and
 Currently configured with `SITE_URL` defaulting to `https://rahmat-ilyas.my.id` in `astro.config.mjs` and `public/CNAME`.
 
 - **GitHub Pages (Direct Branch Deploy — no GitHub Actions required):** Run `npm run deploy` locally to build `dist/` (including `CNAME` and `.nojekyll`) and push it to the `gh-pages` branch, then set **Settings → Pages → Source** to `Deploy from a branch` (`gh-pages`, `/ (root)`).
-- **GitHub Pages (GitHub Actions):** `.github/workflows/deploy-pages.yml` builds and deploys automatically on push to `master` or `feat/portfolio-v2` when Actions are enabled.
+- **GitHub Pages (GitHub Actions):** `.github/workflows/deploy-pages.yml` builds and deploys automatically on push to `feat/portfolio-v2` when Actions are enabled. Set Pages Source to GitHub Actions; do not publish the raw Astro source branch directly. Use only one production publishing method.
 - **Firebase Hosting (Free Spark Plan):** `firebase.json` is preconfigured with `public: "dist"`, `cleanUrls: true`, and cache/security headers. Run `npm run build` then `npx firebase-tools deploy --only hosting`.
 - **Redirecting legacy addresses after custom domain launch:** Add permanent `301` rules to `"redirects"` in `firebase.json` (e.g., `{ "source": "**", "destination": "https://rahmat-ilyas.my.id/:splat", "type": 301 }`).

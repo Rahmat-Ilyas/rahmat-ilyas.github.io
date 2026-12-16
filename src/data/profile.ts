@@ -47,13 +47,13 @@ const profileEn = {
   headline: 'Full Stack Developer · Systems Thinker · Cross-Disciplinary Builder',
   location: 'Makassar, South Sulawesi, Indonesia',
   coreConcept:
-    'A digital representation of who I am, what I have built, what I believe in, how I think, and what I aspire to become.',
+    'Rahmat Ilyas, full-stack developer from Makassar. Laravel and Vue.js portfolio, technology and agriculture exploration, and personal learning notes.',
   corePhilosophy:
     'More than a profession. A continuous journey of learning, thinking, building, and becoming.',
   finalStatement:
     "I don't define myself only by what I do today, but also by what I learn, what I build, what I believe in, how I think, and what I strive to become.",
   introLead:
-    'I am a software engineer by profession and an independent learner by nature—interested in how digital systems, real-world industries, and practical execution connect to create lasting value.',
+    'I am a software developer from Makassar who enjoys learning beyond code. I build web systems and explore AI, infrastructure, IoT, agriculture, and ways technology can help address practical problems.',
   identityNote:
     'My foundation is full-stack web engineering (5+ years building production systems for government, education, and SMEs), while my curiosity reaches into artificial intelligence, infrastructure, hardware telemetry, agriculture as a real-world economic system, and independent entrepreneurship.',
   vision: {
@@ -76,16 +76,16 @@ const profileEn = {
     {
       id: 'what-i-know',
       eyebrow: '01 · What I Know',
-      title: 'Established Engineering & Practical Execution',
+      title: 'Professional Experience',
       summary:
         'Full-stack web development grounded in PHP, Laravel, Vue.js, JavaScript, MySQL, and RESTful APIs—proven across government monitoring platforms, public education systems, academic administration, and commercial applications.',
       href: '/expertise',
-      cta: 'Review verified expertise',
+      cta: 'Explore work & expertise',
     },
     {
       id: 'what-i-explore',
       eyebrow: '02 · What I Explore',
-      title: 'Technology Ecosystems & Real-World Systems',
+      title: 'Technology & Exploration',
       summary:
         'Ongoing learning and experimentation across AI & workflow automation, Linux & wireless networking, ESP32/IoT telemetry, agriculture from production to value chains and business models, independent entrepreneurship, and structured knowledge communication.',
       href: '/exploration',
@@ -251,13 +251,13 @@ const profileId: typeof profileEn = {
   headline: 'Full Stack Developer · Pemikir Sistemik · Pembangun Lintas Disiplin',
   location: 'Makassar, Sulawesi Selatan, Indonesia',
   coreConcept:
-    'Representasi digital tentang siapa saya, apa yang telah saya bangun, apa yang saya yakini, bagaimana saya berpikir, dan apa yang ingin saya wujudkan.',
+    'Rahmat Ilyas, pengembang Full Stack dari Makassar. Portofolio Laravel dan Vue.js, eksplorasi teknologi, agrikultur, serta catatan belajar dan pemikiran.',
   corePhilosophy:
     'Lebih dari sekadar profesi. Sebuah perjalanan berkelanjutan dalam belajar, berpikir, membangun, dan bertumbuh.',
   finalStatement:
     'Saya tidak mendefinisikan diri hanya dari apa yang saya kerjakan hari ini, tetapi juga dari apa yang saya pelajari, bangun, yakini, cara saya berpikir, dan arah yang terus saya perjuangkan.',
   introLead:
-    'Saya berprofesi sebagai pengembang perangkat lunak dan pembelajar mandiri—tertarik pada bagaimana sistem digital, industri dunia nyata, dan eksekusi praktis saling terhubung untuk menciptakan nilai jangka panjang.',
+    'Saya seorang pengembang perangkat lunak dari Makassar yang senang belajar hal baru. Saya bekerja dengan sistem web, sekaligus mengeksplorasi AI, infrastruktur, IoT, agrikultur, dan bagaimana teknologi bisa membantu menyelesaikan masalah nyata.',
   identityNote:
     'Fondasi profesional saya adalah rekayasa web Full Stack (pengalaman 5+ tahun membangun sistem skala produksi untuk sektor pemerintahan, pendidikan, dan UMKM), sementara rasa ingin tahu saya menjangkau kecerdasan buatan, infrastruktur, telemetri perangkat keras, agrikultur sebagai sistem ekonomi nyata, serta pembangunan usaha mandiri.',
   vision: {
@@ -280,16 +280,16 @@ const profileId: typeof profileEn = {
     {
       id: 'what-i-know',
       eyebrow: '01 · Apa yang Saya Kuasai',
-      title: 'Rekayasa Teruji & Eksekusi Praktis',
+      title: 'Pengalaman Profesional',
       summary:
         'Pengembangan web Full Stack berbasis PHP, Laravel, Vue.js, JavaScript, MySQL, dan RESTful API—teruji dalam sistem monitoring pemerintahan, platform pendidikan, administrasi akademik, dan aplikasi komersial.',
       href: '/expertise',
-      cta: 'Lihat keahlian terverifikasi',
+      cta: 'Lihat pengalaman & keahlian',
     },
     {
       id: 'what-i-explore',
       eyebrow: '02 · Apa yang Saya Eksplorasi',
-      title: 'Ekosistem Teknologi & Sistem Dunia Nyata',
+      title: 'Teknologi & Bidang Eksplorasi',
       summary:
         'Pembelajaran dan eksperimen aktif di bidang AI & otomatisasi alur kerja, server Linux & jaringan nirkabel, telemetri ESP32/IoT, agrikultur dari sisi produksi hingga rantai nilai dan model bisnis, kewirausahaan mandiri, serta komunikasi pengetahuan.',
       href: '/exploration',
@@ -298,7 +298,7 @@ const profileId: typeof profileEn = {
     {
       id: 'how-i-think',
       eyebrow: '03 · Cara Saya Berpikir',
-      title: 'Systems Thinking & Pemecahan Masalah Nyata',
+      title: 'Cara Memahami dan Menyelesaikan Masalah',
       summary:
         'Memahami bagaimana setiap elemen berinteraksi di dalam sistem utuh sebelum merancang solusi—menimbang realitas operasional, menguji asumsi di bawah batasan nyata, dan menjembatani teori dengan eksekusi.',
       href: '/about#how-i-think',

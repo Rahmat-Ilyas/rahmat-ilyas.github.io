@@ -6,9 +6,10 @@ import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   lang?: Locale;
+  availableLocales?: Locale[];
 }
 
-const { lang = 'id' } = Astro.props;
+const { lang = 'id', availableLocales = ['id', 'en'] } = Astro.props;
 const ui = getUi(lang);
 
 const normalizePath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
@@ -17,9 +18,8 @@ const homeHref = localizePath('/', lang);
 
 const navItems = [
   { label: ui.nav.about, href: localizePath('/about', lang) },
-  { label: ui.nav.expertise, href: localizePath('/expertise', lang) },
+  { label: lang === "id" ? "Karya" : "Work", href: localizePath('/expertise', lang) },
   { label: ui.nav.exploration, href: localizePath('/exploration', lang) },
-  { label: ui.nav.initiatives, href: localizePath('/initiatives', lang) },
   { label: ui.nav.journal, href: localizePath('/journal', lang) },
   { label: ui.nav.journey, href: localizePath('/journey', lang) },
   { label: ui.nav.contact, href: localizePath('/contact', lang) },
@@ -28,7 +28,7 @@ const navItems = [
 const isActive = (href: string) => {
   const target = normalizePath(href);
   if (target === homeHref) return currentPath === homeHref;
-  return currentPath === target || currentPath.startsWith(`${target}/`);
+  return currentPath === target || currentPath.startsWith(`${target}/`) || (target === localizePath('/expertise', lang) && currentPath.startsWith(localizePath('/initiatives', lang)));
 };
 ---
 
@@ -42,7 +42,7 @@ const isActive = (href: string) => {
       <span class="font-serif text-lg sm:text-xl font-medium tracking-tight text-ink group-hover:text-accent transition-colors">
         {ui.siteName}
       </span>
-      <span class="hidden sm:inline font-mono text-[0.7rem] text-ink-muted tracking-wider uppercase">
+      <span class="hidden xl:inline font-mono text-[0.7rem] text-ink-muted tracking-wider uppercase">
         {ui.siteSubtitle}
       </span>
     </a>
@@ -65,7 +65,7 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="flex items-center gap-2">
-      <LanguageToggle lang={lang} />
+      <LanguageToggle lang={lang} availableLocales={availableLocales} />
       <ThemeToggle lang={lang} />
       <button
         type="button"
