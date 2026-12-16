@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahmat-ilyas.my.id/sitemap-index.xml

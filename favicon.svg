@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <style>
+    .bg { fill: #FAF9F6; stroke: #2C4A3E; }
+    .fg { fill: #141413; }
+    .accent { fill: #2C4A3E; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #111110; stroke: #7DA896; }
+      .fg { fill: #F2F0EB; }
+      .accent { fill: #7DA896; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="8" stroke-width="2" />
+  <text class="fg" x="15" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" letter-spacing="-1">R</text>
+  <text class="fg" x="35" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="600">I</text>
+  <circle class="accent" cx="48" cy="17" r="3" />
+</svg>
