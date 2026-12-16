@@ -1,0 +1,16 @@
+---
+import { getEntrySlug, getPublicJournal } from '@/lib/content';
+import JournalDetailView from '@/views/JournalDetailView.astro';
+
+export async function getStaticPaths() {
+  const entries = await getPublicJournal('id');
+  return entries.map((entry) => ({
+    params: { slug: getEntrySlug(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<JournalDetailView entry={entry} lang="id" />

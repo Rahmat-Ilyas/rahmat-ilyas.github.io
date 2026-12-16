@@ -1,0 +1,301 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getProfile } from '@/data/profile';
+import { getExplorationTopics } from '@/data/exploration';
+import { getJourneyData } from '@/data/journey';
+import {
+  formatEditorialDate,
+  getEntrySlug,
+  getInitiativeKindLabels,
+  getJournalFormatLabels,
+  getPublicInitiatives,
+  getPublicJournal,
+} from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const profile = getProfile(lang);
+const explorationTopics = getExplorationTopics(lang);
+const { currentFocusItems } = getJourneyData(lang);
+const kindLabels = getInitiativeKindLabels(lang);
+const formatLabels = getJournalFormatLabels(lang);
+
+const initiatives = await getPublicInitiatives(lang);
+const featuredInitiatives = initiatives.filter((item) => item.data.featured).slice(0, 3);
+const journalEntries = await getPublicJournal(lang);
+const recentJournal = journalEntries.slice(0, 3);
+
+const highlightedExploration = [
+  explorationTopics.find((t) => t.slug === 'ai-and-intelligent-systems'),
+  explorationTopics.find((t) => t.slug === 'agriculture-and-agribusiness'),
+  explorationTopics.find((t) => t.slug === 'entrepreneurship-and-independent-building'),
+  explorationTopics.find((t) => t.slug === 'learning-and-knowledge-communication'),
+].filter((item): item is NonNullable<typeof item> => Boolean(item));
+---
+
+<BaseLayout title={profile.name} description={profile.coreConcept} lang={lang}>
+  <!-- Hero / Identity Opening -->
+  <section class="pt-14 pb-16 sm:pt-20 sm:pb-20 hairline-b">
+    <div class="editorial-container">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-4">{profile.location} · {ui.home.heroEyebrow}</p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-medium tracking-tight text-ink leading-[1.08]">
+          {profile.name}
+        </h1>
+        <p class="mt-4 font-serif text-xl sm:text-2xl text-ink-secondary leading-snug">
+          {profile.corePhilosophy}
+        </p>
+        <p class="mt-6 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
+          {profile.introLead}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={localizePath('/about', lang)}
+            class="inline-flex items-center px-5 py-2.5 text-sm font-medium bg-ink text-canvas rounded hover:opacity-90 transition-opacity"
+          >
+            {ui.home.heroPrimaryCta}
+          </a>
+          <a
+            href={localizePath('/expertise', lang)}
+            class="inline-flex items-center px-5 py-2.5 text-sm font-medium border border-border-strong text-ink rounded hover:bg-surface transition-colors"
+          >
+            {ui.home.heroSecondaryCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Interconnected Dimensions -->
+  <section class="py-16 sm:py-20 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.home.dimensionsEyebrow}
+        title={ui.home.dimensionsTitle}
+        description={ui.home.dimensionsDesc}
+      />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
+        {profile.threeDimensions.map((dim) => (
+          <article class="bg-canvas p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="eyebrow mb-3">{dim.eyebrow}</p>
+              <h3 class="font-serif text-xl font-medium text-ink leading-snug">
+                {dim.title}
+              </h3>
+              <p class="mt-3 text-sm text-ink-secondary leading-relaxed">
+                {dim.summary}
+              </p>
+            </div>
+            <div class="mt-6 pt-4 hairline-t">
+              <a
+                href={localizePath(dim.href, lang)}
+                class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+              >
+                {dim.cta} →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Focus -->
+  <section class="py-16 sm:py-20 hairline-b bg-surface/40">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.home.nowEyebrow}
+        title={ui.home.nowTitle}
+        actionHref={localizePath('/journey', lang)}
+        actionLabel={ui.home.nowAction}
+      />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        {currentFocusItems.map((item) => (
+          <div class="border-t-2 border-border-strong pt-4">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium">
+              {item.area}
+            </h3>
+            <p class="mt-2 text-sm text-ink-secondary leading-relaxed">
+              {item.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Verified Work & Case Studies -->
+  <section class="py-16 sm:py-20 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.home.workEyebrow}
+        title={ui.home.workTitle}
+        description={ui.home.workDesc}
+        actionHref={localizePath('/initiatives', lang)}
+        actionLabel={ui.home.workAction}
+      />
+      <div class="divide-y divide-border border-y border-border">
+        {featuredInitiatives.map((item) => {
+          const slug = getEntrySlug(item);
+          return (
+            <article class="py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+              <div class="lg:col-span-3 space-y-2">
+                <p class="font-mono text-xs text-ink-muted">{item.data.period}</p>
+                <div class="flex flex-wrap gap-2">
+                  <StatusBadge label={kindLabels[item.data.kind]} tone="accent" />
+                  <StatusBadge label={translateBadge(item.data.epistemicLevel, lang)} tone="muted" />
+                </div>
+              </div>
+              <div class="lg:col-span-6">
+                <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink">
+                  <a
+                    href={localizePath(`/initiatives/${slug}`, lang)}
+                    class="hover:text-accent transition-colors"
+                  >
+                    {item.data.title}
+                  </a>
+                </h3>
+                <p class="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  {item.data.summary}
+                </p>
+                {item.data.organization && (
+                  <p class="mt-2 font-mono text-xs text-ink-muted">
+                    {item.data.role} · {item.data.organization}
+                  </p>
+                )}
+              </div>
+              <div class="lg:col-span-3 lg:text-right">
+                <a
+                  href={localizePath(`/initiatives/${slug}`, lang)}
+                  class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+                >
+                  {ui.home.workItemAction} →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Areas of Exploration -->
+  <section class="py-16 sm:py-20 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.home.exploreEyebrow}
+        title={ui.home.exploreTitle}
+        description={ui.home.exploreDesc}
+        actionHref={localizePath('/exploration', lang)}
+        actionLabel={ui.home.exploreAction}
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {highlightedExploration.map((topic) => (
+          <article class="border border-border p-6 bg-canvas">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="font-mono text-[0.7rem] uppercase tracking-wider text-ink-muted">
+                {topic.corridor === 'technology' ? ui.home.techCorridorTag : ui.home.crossCorridorTag}
+              </span>
+              <StatusBadge label={translateBadge(topic.status, lang)} tone="accent" />
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink">{topic.title}</h3>
+            <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">{topic.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Vision Statement -->
+  <section class="py-16 sm:py-20 hairline-b bg-surface/50">
+    <div class="editorial-container max-w-4xl">
+      <p class="eyebrow mb-4">{ui.home.visionEyebrow}</p>
+      <blockquote class="font-serif text-2xl sm:text-3xl font-normal text-ink leading-snug">
+        “{profile.vision.statement}”
+      </blockquote>
+      <p class="mt-4 text-sm text-ink-muted">
+        {profile.vision.statusNote}
+      </p>
+      <p class="mt-6 font-serif italic text-base sm:text-lg text-ink-secondary">
+        — {profile.finalStatement}
+      </p>
+    </div>
+  </section>
+
+  <!-- Recent Journal & Knowledge -->
+  <section class="py-16 sm:py-20 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.home.journalEyebrow}
+        title={ui.home.journalTitle}
+        description={ui.home.journalDesc}
+        actionHref={localizePath('/journal', lang)}
+        actionLabel={ui.home.journalAction}
+      />
+      <div class="divide-y divide-border border-y border-border">
+        {recentJournal.map((entry) => {
+          const slug = getEntrySlug(entry);
+          return (
+            <article class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
+              <div class="max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                  <StatusBadge label={formatLabels[entry.data.format]} tone="accent" />
+                  <span class="font-mono text-xs text-ink-muted">
+                    {formatEditorialDate(entry.data.publishedAt, lang)}
+                  </span>
+                </div>
+                <h3 class="font-serif text-xl font-medium text-ink">
+                  <a
+                    href={localizePath(`/journal/${slug}`, lang)}
+                    class="hover:text-accent transition-colors"
+                  >
+                    {entry.data.title}
+                  </a>
+                </h3>
+                <p class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                  {entry.data.summary}
+                </p>
+              </div>
+              <a
+                href={localizePath(`/journal/${slug}`, lang)}
+                class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4 shrink-0"
+              >
+                {ui.home.journalItemAction} →
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Collaboration CTA -->
+  <section class="py-16 sm:py-20">
+    <div class="editorial-container flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div class="max-w-xl">
+        <p class="eyebrow mb-2">{ui.home.collabEyebrow}</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">
+          {ui.home.collabTitle}
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-ink-secondary leading-relaxed">
+          {ui.home.collabDesc}
+        </p>
+      </div>
+      <div class="shrink-0">
+        <a
+          href={localizePath('/contact', lang)}
+          class="inline-flex items-center px-5 py-3 text-sm font-medium bg-accent text-canvas rounded hover:opacity-90 transition-opacity"
+        >
+          {ui.home.collabCta} →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

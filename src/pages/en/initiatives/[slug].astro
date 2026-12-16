@@ -1,0 +1,16 @@
+---
+import { getEntrySlug, getPublicInitiatives } from '@/lib/content';
+import InitiativeDetailView from '@/views/InitiativeDetailView.astro';
+
+export async function getStaticPaths() {
+  const entries = await getPublicInitiatives('en');
+  return entries.map((entry) => ({
+    params: { slug: getEntrySlug(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<InitiativeDetailView entry={entry} lang="en" />

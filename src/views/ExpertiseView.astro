@@ -1,0 +1,187 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getWorkExperiences } from '@/data/experiences';
+import { getProfessionalCapabilities, getTechnicalSkills } from '@/data/expertise';
+import { getEntrySlug, getPublicInitiatives } from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const workExperiences = getWorkExperiences(lang);
+const technicalSkills = getTechnicalSkills(lang);
+const professionalCapabilities = getProfessionalCapabilities(lang);
+
+const primarySkills = technicalSkills.filter((s) => s.tier === 'Primary');
+const additionalSkills = technicalSkills.filter((s) => s.tier === 'Additional');
+const caseStudies = (await getPublicInitiatives(lang)).filter((i) => i.data.kind === 'case-study');
+---
+
+<BaseLayout title={ui.expertise.metaTitle} description={ui.expertise.metaDesc} lang={lang}>
+  <PageHeader
+    eyebrow={ui.expertise.eyebrow}
+    title={ui.expertise.title}
+    description={ui.expertise.description}
+    aside={ui.expertise.aside}
+  />
+
+  <!-- Capabilities with Evidence -->
+  <section class="py-14 sm:py-16 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.expertise.capEyebrow}
+        title={ui.expertise.capTitle}
+        description={ui.expertise.capDesc}
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {professionalCapabilities.map((cap) => (
+          <article class="border border-border p-6 bg-canvas">
+            <h3 class="font-serif text-xl font-medium text-ink">{cap.capability}</h3>
+            <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">{cap.summary}</p>
+            <div class="mt-5 pt-4 hairline-t">
+              <p class="font-mono text-[0.7rem] uppercase tracking-wider text-accent mb-2">
+                {ui.expertise.supportingEvidence}
+              </p>
+              <ul class="space-y-1 text-xs sm:text-sm text-ink-secondary">
+                {cap.evidenceProjects.map((ev) => (
+                  <li>· {ev}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills (Honest Proficiency Labels, No Percentage Bars) -->
+  <section class="py-14 sm:py-16 hairline-b bg-surface/40">
+    <div class="editorial-container space-y-12">
+      <div>
+        <SectionHeader
+          eyebrow={ui.expertise.stackEyebrow}
+          title={ui.expertise.stackTitle}
+          description={ui.expertise.stackDesc}
+        />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {primarySkills.map((skill) => (
+            <div class="bg-canvas border border-border p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-mono text-sm font-medium text-ink">{skill.name}</h3>
+                <StatusBadge label={translateBadge(skill.proficiency, lang)} tone="accent" />
+              </div>
+              <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">{skill.context}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-mono text-xs uppercase tracking-wider text-ink-muted mb-4">
+          {ui.expertise.additionalTechTitle}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {additionalSkills.map((skill) => (
+            <div class="bg-canvas border border-border p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-mono text-sm font-medium text-ink">{skill.name}</h4>
+                <StatusBadge label={translateBadge(skill.proficiency, lang)} tone="neutral" />
+              </div>
+              <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">{skill.context}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Experience -->
+  <section class="py-14 sm:py-16 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.expertise.workEyebrow}
+        title={ui.expertise.workTitle}
+        description={ui.expertise.workDesc}
+      />
+      <div class="divide-y divide-border border-y border-border">
+        {workExperiences.map((exp) => (
+          <article class="py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+            <div class="lg:col-span-4 space-y-1">
+              <p class="font-mono text-xs text-ink-muted">{exp.period}</p>
+              <h3 class="font-serif text-xl font-medium text-ink">{exp.organization}</h3>
+              <p class="text-sm text-accent">{exp.role}</p>
+              <p class="text-xs font-mono text-ink-muted pt-1">{exp.domain}</p>
+            </div>
+            <div class="lg:col-span-8">
+              <ul class="space-y-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                {exp.highlights.map((bullet) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono text-accent mt-0.5" aria-hidden="true">—</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+              {exp.relatedInitiativeSlug && (
+                <div class="mt-4">
+                  <a
+                    href={localizePath(`/initiatives/${exp.relatedInitiativeSlug}`, lang)}
+                    class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+                  >
+                    {ui.expertise.viewCaseStudy} →
+                  </a>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Summary -->
+  <section class="py-14 sm:py-16">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.expertise.caseStudiesEyebrow}
+        title={ui.expertise.caseStudiesTitle}
+        actionHref={localizePath('/initiatives', lang)}
+        actionLabel={ui.expertise.caseStudiesAction}
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {caseStudies.map((cs) => {
+          const slug = getEntrySlug(cs);
+          return (
+            <article class="border border-border p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-ink-muted">{cs.data.organization}</span>
+                <StatusBadge label={translateBadge(cs.data.status, lang)} tone="neutral" />
+              </div>
+              <h3 class="font-serif text-xl font-medium text-ink">
+                <a
+                  href={localizePath(`/initiatives/${slug}`, lang)}
+                  class="hover:text-accent transition-colors"
+                >
+                  {cs.data.title}
+                </a>
+              </h3>
+              <p class="mt-2 text-sm text-ink-secondary leading-relaxed">{cs.data.summary}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {cs.data.technologies.map((tech) => (
+                  <span class="font-mono text-[0.7rem] px-2 py-0.5 bg-surface border border-border rounded text-ink-secondary">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

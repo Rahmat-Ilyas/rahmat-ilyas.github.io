@@ -1,0 +1,175 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getExplorationTopics } from '@/data/exploration';
+import {
+  formatEditorialDate,
+  getEntrySlug,
+  getInitiativeKindLabels,
+  getPublicJournal,
+  type InitiativeEntry,
+} from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  entry: InitiativeEntry;
+  lang?: Locale;
+}
+
+const { entry, lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const kindLabels = getInitiativeKindLabels(lang);
+const explorationTopics = getExplorationTopics(lang);
+const { Content } = await render(entry);
+
+const connectedTopics = explorationTopics.filter((t) =>
+  entry.data.relatedTopics.includes(t.slug)
+);
+const allJournal = await getPublicJournal(lang);
+const connectedJournal = allJournal.filter((j) =>
+  entry.data.relatedJournal.includes(getEntrySlug(j))
+);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary} type="article" lang={lang}>
+  <article class="py-12 sm:py-16">
+    <div class="editorial-container">
+      <div class="mb-8">
+        <a
+          href={localizePath('/initiatives', lang)}
+          class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+        >
+          ← {ui.initiatives.backLink}
+        </a>
+      </div>
+
+      <header class="pb-8 hairline-b max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <StatusBadge label={kindLabels[entry.data.kind]} tone="accent" />
+          <StatusBadge label={translateBadge(entry.data.status, lang)} tone="neutral" />
+          <StatusBadge label={translateBadge(entry.data.epistemicLevel, lang)} tone="muted" />
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.12]">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-ink-secondary leading-relaxed">
+          {entry.data.summary}
+        </p>
+        <dl class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 hairline-t text-xs font-mono">
+          <div>
+            <dt class="text-ink-muted uppercase">{ui.initiatives.periodLabel}</dt>
+            <dd class="text-ink mt-0.5">{entry.data.period}</dd>
+          </div>
+          {entry.data.organization && (
+            <div>
+              <dt class="text-ink-muted uppercase">{ui.initiatives.orgLabel}</dt>
+              <dd class="text-ink mt-0.5">
+                {entry.data.role ? `${entry.data.role} · ` : ''}{entry.data.organization}
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt class="text-ink-muted uppercase">{ui.initiatives.updatedLabel}</dt>
+            <dd class="text-ink mt-0.5">{formatEditorialDate(entry.data.updatedAt, lang)}</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-8">
+          {entry.data.placeholderNotice && (
+            <div class="mb-8 p-4 border border-border bg-surface/60 text-xs sm:text-sm text-ink-secondary">
+              <span class="font-mono uppercase tracking-wider text-accent mr-2">
+                {ui.initiatives.editorialNoteLabel}
+              </span>
+              {entry.data.placeholderNotice}
+            </div>
+          )}
+
+          <div class="prose-editorial">
+            <Content />
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-6">
+          {entry.data.evidence.length > 0 && (
+            <section class="border border-border p-5 bg-surface/40">
+              <p class="eyebrow mb-3">{ui.initiatives.evidenceTitle}</p>
+              <ul class="space-y-4">
+                {entry.data.evidence.map((ev) => (
+                  <li class="text-sm">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-medium text-ink">{ev.label}</span>
+                      <span class="font-mono text-[0.65rem] uppercase text-accent">{ev.type}</span>
+                    </div>
+                    <p class="mt-1 text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                      {ev.detail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {entry.data.technologies.length > 0 && (
+            <section class="border border-border p-5">
+              <p class="eyebrow mb-3">{ui.initiatives.techTitle}</p>
+              <div class="flex flex-wrap gap-1.5">
+                {entry.data.technologies.map((tech) => (
+                  <span class="font-mono text-xs px-2 py-0.5 bg-surface border border-border rounded text-ink-secondary">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {(connectedTopics.length > 0 || connectedJournal.length > 0) && (
+            <section class="border border-border p-5 space-y-4">
+              <p class="eyebrow">{ui.initiatives.connectionsTitle}</p>
+              {connectedTopics.length > 0 && (
+                <div>
+                  <p class="font-mono text-[0.7rem] uppercase text-ink-muted mb-1.5">
+                    {ui.initiatives.connectedTopicsLabel}
+                  </p>
+                  <ul class="space-y-1.5 text-sm">
+                    {connectedTopics.map((topic) => (
+                      <li>
+                        <a
+                          href={localizePath(`/exploration#${topic.slug}`, lang)}
+                          class="text-accent hover:underline"
+                        >
+                          {topic.title} →
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {connectedJournal.length > 0 && (
+                <div>
+                  <p class="font-mono text-[0.7rem] uppercase text-ink-muted mb-1.5">
+                    {ui.initiatives.connectedJournalLabel}
+                  </p>
+                  <ul class="space-y-1.5 text-sm">
+                    {connectedJournal.map((post) => (
+                      <li>
+                        <a
+                          href={localizePath(`/journal/${getEntrySlug(post)}`, lang)}
+                          class="text-accent hover:underline"
+                        >
+                          {post.data.title} →
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

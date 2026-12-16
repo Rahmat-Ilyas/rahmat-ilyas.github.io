@@ -1,0 +1,199 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getExplorationTopics } from '@/data/exploration';
+import { getEntrySlug, getPublicInitiatives, getPublicJournal } from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const explorationTopics = getExplorationTopics(lang);
+
+const techTopics = explorationTopics.filter((t) => t.corridor === 'technology');
+const crossTopics = explorationTopics.filter((t) => t.corridor === 'cross-disciplinary');
+
+const allInitiatives = await getPublicInitiatives(lang);
+const allJournal = await getPublicJournal(lang);
+---
+
+<BaseLayout title={ui.exploration.metaTitle} description={ui.exploration.metaDesc} lang={lang}>
+  <PageHeader
+    eyebrow={ui.exploration.eyebrow}
+    title={ui.exploration.title}
+    description={ui.exploration.description}
+    aside={ui.exploration.aside}
+  />
+
+  <!-- Corridor 1: Technology Ecosystems -->
+  <section class="py-14 sm:py-16 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.exploration.corridorAEyebrow}
+        title={ui.exploration.corridorATitle}
+        description={ui.exploration.corridorADesc}
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {techTopics.map((topic) => {
+          const linkedInitiatives = allInitiatives.filter((i) =>
+            i.data.relatedTopics.includes(topic.slug)
+          );
+          const linkedJournal = allJournal.filter((j) =>
+            j.data.relatedTopics.includes(topic.slug)
+          );
+
+          return (
+            <article id={topic.slug} class="border border-border p-6 bg-canvas flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <StatusBadge label={translateBadge(topic.status, lang)} tone="accent" />
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink">
+                  {topic.title}
+                </h3>
+                <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+                  {topic.summary}
+                </p>
+                <p class="mt-3 text-xs sm:text-sm text-ink leading-relaxed">
+                  <span class="font-mono text-xs uppercase tracking-wider text-ink-muted mr-1.5">
+                    {ui.common.directionLabel}
+                  </span>
+                  {topic.direction}
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {topic.areas.map((area) => (
+                    <span class="font-mono text-[0.7rem] px-2 py-0.5 bg-surface border border-border rounded text-ink-secondary">
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 hairline-t space-y-2">
+                <p class="text-xs text-ink-muted italic">{topic.authenticityBoundary}</p>
+                {(linkedInitiatives.length > 0 || linkedJournal.length > 0) && (
+                  <div class="flex flex-wrap gap-3 pt-1 font-mono text-xs">
+                    {linkedInitiatives.map((init) => (
+                      <a
+                        href={localizePath(`/initiatives/${getEntrySlug(init)}`, lang)}
+                        class="text-accent hover:underline"
+                      >
+                        {ui.exploration.casePrefix} {init.data.title.split('—')[0].trim()} →
+                      </a>
+                    ))}
+                    {linkedJournal.map((post) => (
+                      <a
+                        href={localizePath(`/journal/${getEntrySlug(post)}`, lang)}
+                        class="text-accent hover:underline"
+                      >
+                        {ui.exploration.notePrefix} {post.data.title} →
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Corridor 2: Cross-Disciplinary & Real-World Systems -->
+  <section class="py-14 sm:py-16">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.exploration.corridorBEyebrow}
+        title={ui.exploration.corridorBTitle}
+        description={ui.exploration.corridorBDesc}
+      />
+      <div class="space-y-8">
+        {crossTopics.map((topic) => {
+          const linkedInitiatives = allInitiatives.filter((i) =>
+            i.data.relatedTopics.includes(topic.slug)
+          );
+          const linkedJournal = allJournal.filter((j) =>
+            j.data.relatedTopics.includes(topic.slug)
+          );
+
+          return (
+            <article id={topic.slug} class="border border-border p-6 sm:p-8 bg-canvas">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  {ui.exploration.crossTag}
+                </span>
+                <StatusBadge label={translateBadge(topic.status, lang)} tone="accent" />
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink">
+                {topic.title}
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-3xl">
+                {topic.summary}
+              </p>
+              <p class="mt-3 text-sm text-ink leading-relaxed max-w-3xl">
+                <span class="font-mono text-xs uppercase tracking-wider text-ink-muted mr-1.5">
+                  {ui.common.directionLabel}
+                </span>
+                {topic.direction}
+              </p>
+
+              {topic.subdimensions ? (
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {topic.subdimensions.map((sub) => (
+                    <div class="bg-surface/60 border border-border p-4">
+                      <h4 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-2.5">
+                        {sub.title}
+                      </h4>
+                      <ul class="space-y-1.5 text-xs sm:text-sm text-ink-secondary">
+                        {sub.focus.map((pt) => (
+                          <li>· {pt}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {topic.areas.map((area) => (
+                    <span class="font-mono text-xs px-2.5 py-1 bg-surface border border-border rounded text-ink-secondary">
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div class="mt-6 pt-4 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs text-ink-muted italic">{topic.authenticityBoundary}</p>
+                {(linkedInitiatives.length > 0 || linkedJournal.length > 0) && (
+                  <div class="flex flex-wrap gap-3 font-mono text-xs shrink-0">
+                    {linkedInitiatives.map((init) => (
+                      <a
+                        href={localizePath(`/initiatives/${getEntrySlug(init)}`, lang)}
+                        class="text-accent hover:underline"
+                      >
+                        {init.data.title.split('—')[0].trim()} →
+                      </a>
+                    ))}
+                    {linkedJournal.map((post) => (
+                      <a
+                        href={localizePath(`/journal/${getEntrySlug(post)}`, lang)}
+                        class="text-accent hover:underline"
+                      >
+                        {post.data.title} →
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

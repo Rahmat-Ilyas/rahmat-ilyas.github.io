@@ -1,0 +1,47 @@
+---
+import { getAlternatePath, getUi, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const currentPath = Astro.url.pathname;
+
+const idHref = getAlternatePath(currentPath, 'id');
+const enHref = getAlternatePath(currentPath, 'en');
+---
+
+<nav
+  aria-label={ui.languageToggle.label}
+  class="inline-flex items-center border border-border rounded overflow-hidden text-xs font-mono"
+>
+  <a
+    href={idHref}
+    hreflang="id"
+    aria-current={lang === 'id' ? 'true' : undefined}
+    class:list={[
+      'px-2 py-1.5 transition-colors',
+      lang === 'id'
+        ? 'bg-ink text-canvas font-medium'
+        : 'text-ink-secondary hover:text-ink hover:bg-surface',
+    ]}
+  >
+    ID
+  </a>
+  <span class="w-px h-4 bg-border" aria-hidden="true"></span>
+  <a
+    href={enHref}
+    hreflang="en"
+    aria-current={lang === 'en' ? 'true' : undefined}
+    class:list={[
+      'px-2 py-1.5 transition-colors',
+      lang === 'en'
+        ? 'bg-ink text-canvas font-medium'
+        : 'text-ink-secondary hover:text-ink hover:bg-surface',
+    ]}
+  >
+    EN
+  </a>
+</nav>

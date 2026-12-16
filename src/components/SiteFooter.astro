@@ -1,0 +1,96 @@
+---
+import { getProfile } from '@/data/profile';
+import { getAlternatePath, getUi, localizePath, type Locale } from '@/lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const profile = getProfile(lang);
+const year = new Date().getFullYear();
+
+const quickLinks = [
+  { label: ui.about.metaTitle, href: localizePath('/about', lang) },
+  { label: ui.nav.expertise, href: localizePath('/expertise', lang) },
+  { label: ui.nav.exploration, href: localizePath('/exploration', lang) },
+  { label: ui.nav.initiatives, href: localizePath('/initiatives', lang) },
+  { label: ui.nav.journal, href: localizePath('/journal', lang) },
+  { label: ui.nav.journey, href: localizePath('/journey', lang) },
+  { label: ui.nav.contact, href: localizePath('/contact', lang) },
+];
+
+const enUrl = getAlternatePath(Astro.url.pathname, 'en');
+const idUrl = getAlternatePath(Astro.url.pathname, 'id');
+---
+
+<footer class="mt-auto hairline-t bg-surface/50 py-14">
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 hairline-b">
+      <div class="md:col-span-6 space-y-3">
+        <p class="font-serif text-xl font-medium text-ink">{profile.name}</p>
+        <p class="text-sm text-ink-secondary max-w-md leading-relaxed">
+          {profile.corePhilosophy}
+        </p>
+        <p class="font-mono text-xs text-ink-muted">
+          {profile.location}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="eyebrow mb-3">{ui.common.sectionsLabel}</p>
+        <ul class="space-y-1.5 text-sm">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-ink-secondary hover:text-ink transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="eyebrow mb-3">{ui.common.publicChannelsLabel}</p>
+        <ul class="space-y-2 text-sm">
+          {profile.socialLinks.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target={social.kind === 'email' ? undefined : '_blank'}
+                rel={social.kind === 'email' ? undefined : 'noopener noreferrer'}
+                class="inline-flex items-center gap-2 text-ink-secondary hover:text-ink transition-colors"
+              >
+                <Icon name={social.kind} class="w-3.5 h-3.5 text-accent" />
+                <span>{social.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-ink-muted">
+      <p>© {year} {profile.name}. {ui.common.builtNote}</p>
+      <p class="flex items-center gap-2">
+        <a
+          href={idUrl}
+          hreflang="id"
+          class={lang === 'id' ? 'text-ink font-medium' : 'hover:text-ink underline underline-offset-4'}
+        >
+          Bahasa Indonesia
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href={enUrl}
+          hreflang="en"
+          class={lang === 'en' ? 'text-ink font-medium' : 'hover:text-ink underline underline-offset-4'}
+        >
+          English
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

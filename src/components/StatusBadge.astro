@@ -1,0 +1,20 @@
+---
+interface Props {
+  label: string;
+  tone?: 'neutral' | 'accent' | 'muted';
+}
+
+const { label, tone = 'neutral' } = Astro.props;
+
+const toneClasses = {
+  neutral: 'border-border text-ink-secondary bg-surface',
+  accent: 'border-accent/30 text-accent bg-accent-soft',
+  muted: 'border-border text-ink-muted bg-transparent',
+}[tone];
+---
+
+<span
+  class={`inline-flex items-center px-2 py-0.5 text-[0.7rem] font-mono tracking-wide uppercase border rounded ${toneClasses}`}
+>
+  {label}
+</span>

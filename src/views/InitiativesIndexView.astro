@@ -1,0 +1,201 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getEntrySlug, getInitiativeKindLabels, getPublicInitiatives } from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const initiatives = await getPublicInitiatives(lang);
+const kindLabels = getInitiativeKindLabels(lang);
+
+const kinds = [
+  { key: 'all', label: ui.initiatives.filters.all },
+  { key: 'case-study', label: ui.initiatives.filters.caseStudy },
+  { key: 'project', label: ui.initiatives.filters.project },
+  { key: 'experiment', label: ui.initiatives.filters.experiment },
+  { key: 'research', label: ui.initiatives.filters.research },
+];
+
+const experimentSteps =
+  lang === 'id'
+    ? [
+        '1. Konteks',
+        '2. Masalah',
+        '3. Tujuan',
+        '4. Hipotesis',
+        '5. Pendekatan',
+        '6. Kendala',
+        '7. Implementasi',
+        '8. Hasil',
+        '9. Pelajaran',
+        '10. Langkah Berikutnya',
+      ]
+    : [
+        '1. Context',
+        '2. Problem',
+        '3. Objective',
+        '4. Hypothesis',
+        '5. Approach',
+        '6. Constraints',
+        '7. Implementation',
+        '8. Results',
+        '9. Lessons Learned',
+        '10. Next Steps',
+      ];
+---
+
+<BaseLayout title={ui.initiatives.metaTitle} description={ui.initiatives.metaDesc} lang={lang}>
+  <PageHeader
+    eyebrow={ui.initiatives.eyebrow}
+    title={ui.initiatives.title}
+    description={ui.initiatives.description}
+    aside={ui.initiatives.aside}
+  />
+
+  <!-- Experimentation Documentation Standard -->
+  <section class="py-10 hairline-b bg-surface/50">
+    <div class="editorial-container">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="eyebrow mb-1.5">{ui.initiatives.standardEyebrow}</p>
+          <h2 class="font-serif text-xl font-medium text-ink">
+            {ui.initiatives.standardTitle}
+          </h2>
+          <p class="mt-1.5 text-sm text-ink-secondary">
+            {ui.initiatives.standardDesc}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 max-w-xl">
+          {experimentSteps.map((step) => (
+            <span class="font-mono text-[0.7rem] px-2 py-1 bg-canvas border border-border rounded text-ink-secondary">
+              {step}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable List -->
+  <section class="py-14 sm:py-16">
+    <div class="editorial-container">
+      <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label={ui.initiatives.filterAria}>
+        {kinds.map((item, idx) => (
+          <button
+            type="button"
+            data-filter-kind={item.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'filter-btn px-3 py-1.5 text-xs font-mono uppercase tracking-wider border rounded transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-ink text-canvas border-ink'
+                : 'bg-canvas text-ink-secondary border-border hover:border-border-strong',
+            ]}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div id="initiatives-list" class="divide-y divide-border border-y border-border">
+        {initiatives.map((item) => {
+          const slug = getEntrySlug(item);
+          return (
+            <article
+              data-kind={item.data.kind}
+              class="initiative-row py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
+            >
+              <div class="lg:col-span-3 space-y-2">
+                <p class="font-mono text-xs text-ink-muted">{item.data.period}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <StatusBadge label={kindLabels[item.data.kind]} tone="accent" />
+                  <StatusBadge label={translateBadge(item.data.status, lang)} tone="neutral" />
+                </div>
+                <p class="font-mono text-[0.7rem] text-ink-muted">{item.data.category}</p>
+              </div>
+
+              <div class="lg:col-span-7">
+                <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink">
+                  <a
+                    href={localizePath(`/initiatives/${slug}`, lang)}
+                    class="hover:text-accent transition-colors"
+                  >
+                    {item.data.title}
+                  </a>
+                </h3>
+                <p class="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  {item.data.summary}
+                </p>
+                {item.data.technologies.length > 0 && (
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    {item.data.technologies.map((tech) => (
+                      <span class="font-mono text-[0.7rem] px-2 py-0.5 bg-surface border border-border rounded text-ink-secondary">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="lg:col-span-2 lg:text-right">
+                <a
+                  href={localizePath(`/initiatives/${slug}`, lang)}
+                  class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+                >
+                  {ui.common.open} →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="initiatives-empty" hidden role="status" class="py-12 text-center border-b border-border">
+        <p class="font-serif text-lg text-ink">{ui.initiatives.emptyTitle}</p>
+        <p class="mt-1 text-sm text-ink-secondary">{ui.initiatives.emptyDesc}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (() => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-kind]');
+    const rows = document.querySelectorAll<HTMLElement>('.initiative-row');
+    const emptyState = document.getElementById('initiatives-empty');
+    if (buttons.length === 0 || !emptyState) return;
+
+    const applyFilter = (kind: string) => {
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const match = kind === 'all' || row.dataset.kind === kind;
+        row.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+      emptyState.hidden = visibleCount > 0;
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.filterKind === kind;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-canvas', active);
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-canvas', !active);
+        btn.classList.toggle('text-ink-secondary', !active);
+        btn.classList.toggle('border-border', !active);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filterKind || 'all');
+      });
+    });
+  })();
+</script>

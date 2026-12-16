@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getJourneyData } from '@/data/journey';
+import { getUi, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const {
+  capabilityTracks,
+  milestones,
+  currentFocusItems,
+  futureDirections,
+  evolutionChangelog,
+} = getJourneyData(lang);
+---
+
+<BaseLayout title={ui.journey.metaTitle} description={ui.journey.metaDesc} lang={lang}>
+  <PageHeader
+    eyebrow={ui.journey.eyebrow}
+    title={ui.journey.title}
+    description={ui.journey.description}
+    aside={ui.journey.aside}
+  />
+
+  <!-- Capability Progression -->
+  <section class="py-14 sm:py-16 hairline-b">
+    <div class="editorial-container">
+      <SectionHeader
+        eyebrow={ui.journey.capEyebrow}
+        title={ui.journey.capTitle}
+        description={ui.journey.capDesc}
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {capabilityTracks.map((track) => (
+          <article class="border border-border p-6 bg-canvas">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <StatusBadge label={track.stage} tone="accent" />
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink">{track.title}</h3>
+            <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+              {track.description}
+            </p>
+            <ul class="mt-4 pt-4 hairline-t space-y-1.5 text-xs sm:text-sm text-ink-secondary">
+              {track.focusPoints.map((pt) => (
+                <li>· {pt}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones Timeline -->
+  <section class="py-14 sm:py-16 hairline-b bg-surface/40">
+    <div class="editorial-container">
+      <SectionHeader eyebrow={ui.journey.timelineEyebrow} title={ui.journey.timelineTitle} />
+      <ol class="relative border-l border-border-strong ml-2 space-y-8 pl-6">
+        {milestones.map((item) => (
+          <li class="relative">
+            <span
+              class="absolute -left-[1.9rem] top-1.5 w-2.5 h-2.5 rounded-full bg-accent border-2 border-canvas"
+              aria-hidden="true"
+            />
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-mono text-xs text-ink-muted">{item.period}</span>
+              <StatusBadge label={translateBadge(item.category, lang)} tone="neutral" />
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink mt-1.5">{item.title}</h3>
+            <p class="mt-1.5 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-2xl">
+              {item.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Current Focus & Future Direction -->
+  <section class="py-14 sm:py-16 hairline-b">
+    <div class="editorial-container grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <p class="eyebrow mb-2">{ui.journey.nowEyebrow}</p>
+        <h2 class="font-serif text-2xl font-medium text-ink mb-6">{ui.journey.nowTitle}</h2>
+        <div class="space-y-4">
+          {currentFocusItems.map((item) => (
+            <div class="border-b border-border pb-3">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium">
+                {item.area}
+              </h3>
+              <p class="mt-1 text-sm text-ink-secondary">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow mb-2">{ui.journey.aheadEyebrow}</p>
+        <h2 class="font-serif text-2xl font-medium text-ink mb-6">{ui.journey.aheadTitle}</h2>
+        <ul class="space-y-3 text-sm sm:text-base text-ink-secondary leading-relaxed">
+          {futureDirections.map((goal) => (
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-accent mt-0.5" aria-hidden="true">→</span>
+              <span>{goal}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evolution Changelog -->
+  <section class="py-14 sm:py-16">
+    <div class="editorial-container">
+      <SectionHeader eyebrow={ui.journey.changelogEyebrow} title={ui.journey.changelogTitle} />
+      <div class="divide-y divide-border border-y border-border">
+        {evolutionChangelog.map((entry) => (
+          <article class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-3 flex items-center gap-2.5">
+              <span class="font-mono text-xs text-ink-muted">{entry.date}</span>
+              <StatusBadge label={translateBadge(entry.kind, lang)} tone="muted" />
+            </div>
+            <div class="md:col-span-9">
+              <h3 class="font-serif text-lg font-medium text-ink">{entry.title}</h3>
+              <p class="mt-1 text-sm text-ink-secondary leading-relaxed">{entry.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

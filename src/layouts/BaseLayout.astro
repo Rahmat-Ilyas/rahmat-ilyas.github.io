@@ -1,0 +1,98 @@
+---
+import '@/styles/global.css';
+import { getProfile } from '@/data/profile';
+import { getAlternatePath, getUi, type Locale } from '@/lib/i18n';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  type?: 'website' | 'article';
+  lang?: Locale;
+}
+
+const {
+  title,
+  description,
+  type = 'website',
+  lang = 'id',
+} = Astro.props;
+
+const ui = getUi(lang);
+const profile = getProfile(lang);
+const resolvedDescription = description ?? profile.coreConcept;
+
+const fullTitle =
+  title === profile.name ? `${profile.name} — ${ui.siteTitleSuffix}` : `${title} — ${profile.name}`;
+const siteOrigin = Astro.site ?? new URL('https://rahmat-ilyas.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const enAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'en'), siteOrigin).toString();
+const idAlternateUrl = new URL(getAlternatePath(Astro.url.pathname, 'id'), siteOrigin).toString();
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: siteOrigin.toString(),
+  jobTitle: 'Full Stack Developer',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Makassar',
+    addressRegion: 'South Sulawesi',
+    addressCountry: 'ID',
+  },
+  sameAs: profile.socialLinks
+    .filter((link) => link.kind !== 'email')
+    .map((link) => link.href),
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={resolvedDescription} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="id" href={idAlternateUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={idAlternateUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="twitter:creator" content="@rahmat_ryuu" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">{ui.common.skipToContent}</a>
+    <SiteHeader lang={lang} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>

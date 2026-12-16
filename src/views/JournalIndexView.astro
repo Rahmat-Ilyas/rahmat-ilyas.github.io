@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import {
+  formatEditorialDate,
+  getEntrySlug,
+  getJournalFormatLabels,
+  getPublicJournal,
+} from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const entries = await getPublicJournal(lang);
+const formatLabels = getJournalFormatLabels(lang);
+
+const formatGuide = [
+  { key: 'article', ...ui.journal.formats.article },
+  { key: 'insight', ...ui.journal.formats.insight },
+  { key: 'learning-note', ...ui.journal.formats.learningNote },
+  { key: 'open-question', ...ui.journal.formats.openQuestion },
+];
+---
+
+<BaseLayout title={ui.journal.metaTitle} description={ui.journal.metaDesc} lang={lang}>
+  <PageHeader
+    eyebrow={ui.journal.eyebrow}
+    title={ui.journal.title}
+    description={ui.journal.description}
+    aside={ui.journal.aside}
+  />
+
+  <!-- Four Knowledge Formats -->
+  <section class="py-10 hairline-b bg-surface/40">
+    <div class="editorial-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {formatGuide.map((item) => (
+        <div class="border border-border bg-canvas p-4">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent">{item.title}</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Filterable Journal Stream -->
+  <section class="py-14 sm:py-16">
+    <div class="editorial-container">
+      <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label={ui.journal.filterAria}>
+        <button
+          type="button"
+          data-filter-format="all"
+          aria-pressed="true"
+          class="journal-filter-btn px-3 py-1.5 text-xs font-mono uppercase tracking-wider border rounded transition-colors cursor-pointer bg-ink text-canvas border-ink"
+        >
+          {ui.common.all}
+        </button>
+        {formatGuide.map((item) => (
+          <button
+            type="button"
+            data-filter-format={item.key}
+            aria-pressed="false"
+            class="journal-filter-btn px-3 py-1.5 text-xs font-mono uppercase tracking-wider border rounded transition-colors cursor-pointer bg-canvas text-ink-secondary border-border hover:border-border-strong"
+          >
+            {item.title}
+          </button>
+        ))}
+      </div>
+
+      <div id="journal-list" class="divide-y divide-border border-y border-border">
+        {entries.map((entry) => {
+          const slug = getEntrySlug(entry);
+          return (
+            <article
+              data-format={entry.data.format}
+              class="journal-row py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
+            >
+              <div class="lg:col-span-3 space-y-2">
+                <p class="font-mono text-xs text-ink-muted">
+                  {formatEditorialDate(entry.data.publishedAt, lang)}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <StatusBadge label={formatLabels[entry.data.format]} tone="accent" />
+                  <StatusBadge label={translateBadge(entry.data.epistemicLevel, lang)} tone="muted" />
+                </div>
+                <p class="font-mono text-[0.7rem] text-ink-muted">{entry.data.category}</p>
+              </div>
+
+              <div class="lg:col-span-7">
+                <h2 class="font-serif text-xl sm:text-2xl font-medium text-ink">
+                  <a
+                    href={localizePath(`/journal/${slug}`, lang)}
+                    class="hover:text-accent transition-colors"
+                  >
+                    {entry.data.title}
+                  </a>
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  {entry.data.summary}
+                </p>
+              </div>
+
+              <div class="lg:col-span-2 lg:text-right">
+                <a
+                  href={localizePath(`/journal/${slug}`, lang)}
+                  class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+                >
+                  {ui.common.read} →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="journal-empty" hidden role="status" class="py-12 text-center border-b border-border">
+        <p class="font-serif text-lg text-ink">{ui.journal.emptyTitle}</p>
+        <p class="mt-1 text-sm text-ink-secondary">{ui.journal.emptyDesc}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (() => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-format]');
+    const rows = document.querySelectorAll<HTMLElement>('.journal-row');
+    const emptyState = document.getElementById('journal-empty');
+    if (buttons.length === 0 || !emptyState) return;
+
+    const applyFilter = (format: string) => {
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const match = format === 'all' || row.dataset.format === format;
+        row.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+      emptyState.hidden = visibleCount > 0;
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.filterFormat === format;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-canvas', active);
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-canvas', !active);
+        btn.classList.toggle('text-ink-secondary', !active);
+        btn.classList.toggle('border-border', !active);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filterFormat || 'all');
+      });
+    });
+  })();
+</script>

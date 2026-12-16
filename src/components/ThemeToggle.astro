@@ -1,0 +1,104 @@
+---
+import { getUi, type Locale } from '@/lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-label-dark={ui.themeToggle.toDarkLabel}
+  data-label-light={ui.themeToggle.toLightLabel}
+  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono border border-border rounded hover:border-border-strong text-ink-secondary hover:text-ink transition-colors cursor-pointer"
+  aria-label={ui.themeToggle.toDarkLabel}
+>
+  <span class="theme-icon-to-dark items-center gap-1.5">
+    <Icon name="moon" class="w-3.5 h-3.5" />
+    <span class="sr-only">{ui.themeToggle.toDarkLabel}</span>
+    <span aria-hidden="true">{ui.themeToggle.toDarkText}</span>
+  </span>
+  <span class="theme-icon-to-light items-center gap-1.5">
+    <Icon name="sun" class="w-3.5 h-3.5" />
+    <span class="sr-only">{ui.themeToggle.toLightLabel}</span>
+    <span aria-hidden="true">{ui.themeToggle.toLightText}</span>
+  </span>
+</button>
+
+<script>
+  (() => {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+    if (!meta || buttons.length === 0) return;
+
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const getStored = (): string | null => {
+      try {
+        return localStorage.getItem('color-scheme');
+      } catch {
+        return null;
+      }
+    };
+
+    const getRenderedScheme = (): 'light' | 'dark' => {
+      const current = meta.getAttribute('content');
+      if (current === 'dark' || current === 'light') return current;
+      return mq.matches ? 'dark' : 'light';
+    };
+
+    const syncLabel = () => {
+      const rendered = getRenderedScheme();
+      buttons.forEach((btn) => {
+        const nextLabel =
+          rendered === 'dark'
+            ? btn.dataset.labelLight || 'Switch to light theme'
+            : btn.dataset.labelDark || 'Switch to dark theme';
+        btn.setAttribute('aria-label', nextLabel);
+      });
+    };
+
+    syncLabel();
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rendered = getRenderedScheme();
+        const target = rendered === 'dark' ? 'light' : 'dark';
+        const systemScheme = mq.matches ? 'dark' : 'light';
+
+        try {
+          if (target === systemScheme) {
+            localStorage.removeItem('color-scheme');
+            meta.setAttribute('content', 'light dark');
+          } else {
+            localStorage.setItem('color-scheme', target);
+            meta.setAttribute('content', target);
+          }
+        } catch {
+          meta.setAttribute('content', target === systemScheme ? 'light dark' : target);
+        }
+
+        syncLabel();
+      });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== 'color-scheme') return;
+      const value = event.newValue;
+      meta.setAttribute('content', value === 'light' || value === 'dark' ? value : 'light dark');
+      syncLabel();
+    });
+
+    mq.addEventListener('change', () => {
+      if (!getStored()) {
+        meta.setAttribute('content', 'light dark');
+        syncLabel();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,119 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { getExplorationTopics } from '@/data/exploration';
+import {
+  formatEditorialDate,
+  getEntrySlug,
+  getJournalFormatLabels,
+  getPublicInitiatives,
+  type JournalEntry,
+} from '@/lib/content';
+import { getUi, localizePath, translateBadge, type Locale } from '@/lib/i18n';
+
+interface Props {
+  entry: JournalEntry;
+  lang?: Locale;
+}
+
+const { entry, lang = 'id' } = Astro.props;
+const ui = getUi(lang);
+const formatLabels = getJournalFormatLabels(lang);
+const explorationTopics = getExplorationTopics(lang);
+const { Content } = await render(entry);
+
+const connectedTopics = explorationTopics.filter((t) =>
+  entry.data.relatedTopics.includes(t.slug)
+);
+const allInitiatives = await getPublicInitiatives(lang);
+const connectedInitiatives = allInitiatives.filter((i) =>
+  entry.data.relatedInitiatives.includes(getEntrySlug(i))
+);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary} type="article" lang={lang}>
+  <article class="py-12 sm:py-16">
+    <div class="editorial-container">
+      <div class="mb-8">
+        <a
+          href={localizePath('/journal', lang)}
+          class="font-mono text-xs uppercase tracking-wider text-accent hover:underline underline-offset-4"
+        >
+          ← {ui.journal.backLink}
+        </a>
+      </div>
+
+      <header class="pb-8 hairline-b max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <StatusBadge label={formatLabels[entry.data.format]} tone="accent" />
+          <StatusBadge label={translateBadge(entry.data.epistemicLevel, lang)} tone="muted" />
+          <span class="font-mono text-xs text-ink-muted">
+            {formatEditorialDate(entry.data.publishedAt, lang)}
+          </span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.12]">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-ink-secondary leading-relaxed">
+          {entry.data.summary}
+        </p>
+        <p class="mt-4 font-mono text-xs text-ink-muted">
+          {ui.journal.categoryPrefix} {entry.data.category}
+        </p>
+      </header>
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-8">
+          <div class="prose-editorial">
+            <Content />
+          </div>
+        </div>
+
+        {(connectedTopics.length > 0 || connectedInitiatives.length > 0) && (
+          <aside class="lg:col-span-4 space-y-6 self-start border border-border p-5 bg-surface/40">
+            <p class="eyebrow">{ui.journal.connectionsTitle}</p>
+            {connectedTopics.length > 0 && (
+              <div>
+                <p class="font-mono text-[0.7rem] uppercase text-ink-muted mb-1.5">
+                  {ui.journal.connectedTopicsLabel}
+                </p>
+                <ul class="space-y-1.5 text-sm">
+                  {connectedTopics.map((topic) => (
+                    <li>
+                      <a
+                        href={localizePath(`/exploration#${topic.slug}`, lang)}
+                        class="text-accent hover:underline"
+                      >
+                        {topic.title} →
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {connectedInitiatives.length > 0 && (
+              <div>
+                <p class="font-mono text-[0.7rem] uppercase text-ink-muted mb-1.5">
+                  {ui.journal.connectedInitiativesLabel}
+                </p>
+                <ul class="space-y-1.5 text-sm">
+                  {connectedInitiatives.map((init) => (
+                    <li>
+                      <a
+                        href={localizePath(`/initiatives/${getEntrySlug(init)}`, lang)}
+                        class="text-accent hover:underline"
+                      >
+                        {init.data.title} →
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
