@@ -18,8 +18,9 @@ const homeHref = localizePath('/', lang);
 
 const navItems = [
   { label: ui.nav.about, href: localizePath('/about', lang) },
-  { label: lang === "id" ? "Karya" : "Work", href: localizePath('/expertise', lang) },
+  { label: ui.nav.expertise, href: localizePath('/expertise', lang) },
   { label: ui.nav.exploration, href: localizePath('/exploration', lang) },
+  { label: ui.nav.initiatives, href: localizePath('/initiatives', lang) },
   { label: ui.nav.journal, href: localizePath('/journal', lang) },
   { label: ui.nav.journey, href: localizePath('/journey', lang) },
   { label: ui.nav.contact, href: localizePath('/contact', lang) },
@@ -28,7 +29,7 @@ const navItems = [
 const isActive = (href: string) => {
   const target = normalizePath(href);
   if (target === homeHref) return currentPath === homeHref;
-  return currentPath === target || currentPath.startsWith(`${target}/`) || (target === localizePath('/expertise', lang) && currentPath.startsWith(localizePath('/initiatives', lang)));
+  return currentPath === target || currentPath.startsWith(`${target}/`);
 };
 ---
 
@@ -47,7 +48,7 @@ const isActive = (href: string) => {
       </span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-5" aria-label={ui.nav.primaryNavLabel}>
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-5" aria-label={ui.nav.primaryNavLabel}>
       {navItems.map((item) => (
         <a
           href={item.href}

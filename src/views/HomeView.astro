@@ -52,7 +52,7 @@ const highlightedExploration = [
         <p class="mt-4 font-serif text-xl sm:text-2xl text-ink-secondary leading-snug">
           {profile.corePhilosophy}
         </p>
-        <p class="mt-3 text-sm font-medium text-accent">Full Stack Developer · {lang === "id" ? "Pembelajar Mandiri" : "Independent Learner"}</p>
+        <p class="mt-3 text-sm font-medium text-accent">{ui.home.roleSubtitle}</p>
         <p class="mt-6 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
           {profile.introLead}
         </p>
@@ -71,14 +71,14 @@ const highlightedExploration = [
           </a>
         </div>
       </div>
-      <aside class="identity-panel" aria-label={lang === 'id' ? 'Identitas dan fokus' : 'Identity and focus'}>
+      <aside class="identity-panel" aria-label={ui.home.identityPanelAria}>
         <div class="identity-monogram" aria-hidden="true">RI<span>.</span></div>
         <div class="identity-rule"></div>
         <p class="text-xs uppercase tracking-wider font-mono text-accent">Makassar · Indonesia</p>
         <div class="mt-5 grid gap-4">
-          <a class="identity-link" href={localizePath('/expertise', lang)}><span>{lang === 'id' ? 'Membangun' : 'Build'}</span><small>Laravel · Vue.js · MySQL</small></a>
-          <a class="identity-link" href={localizePath('/exploration', lang)}><span>{lang === 'id' ? 'Mengeksplorasi' : 'Explore'}</span><small>AI · IoT · {lang === 'id' ? 'Agrikultur' : 'Agriculture'}</small></a>
-          <a class="identity-link" href={localizePath('/about#how-i-think', lang)}><span>{lang === 'id' ? 'Memahami' : 'Think'}</span><small>Systems Thinking</small></a>
+          <a class="identity-link" href={localizePath('/expertise', lang)}><span>{ui.home.identityLinks.buildLabel}</span><small>Laravel · Vue.js · MySQL</small></a>
+          <a class="identity-link" href={localizePath('/exploration', lang)}><span>{ui.home.identityLinks.exploreLabel}</span><small>{ui.home.identityLinks.exploreDetail}</small></a>
+          <a class="identity-link" href={localizePath('/about#how-i-think', lang)}><span>{ui.home.identityLinks.thinkLabel}</span><small>Systems Thinking</small></a>
         </div>
       </aside>
     </div>
@@ -131,10 +131,12 @@ const highlightedExploration = [
       <div class="divide-y divide-border border-y border-border">
         {featuredInitiatives.map((item) => {
           const slug = getEntrySlug(item);
+          const [shortName, ...restTitle] = item.data.title.split(' — ');
+          const subtitle = restTitle.join(' — ');
           return (
             <article class="py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
               <div class="lg:col-span-3 space-y-2">
-                <div class="project-label">{item.data.title.split(" — ")[0]}</div>
+                <div class="project-label" aria-hidden="true">{shortName}</div>
                 <p class="font-mono text-xs text-ink-muted">{item.data.period}</p>
                 <div class="flex flex-wrap gap-2">
                   <StatusBadge label={kindLabels[item.data.kind]} tone="accent" />
@@ -147,7 +149,14 @@ const highlightedExploration = [
                     href={localizePath(`/initiatives/${slug}`, lang)}
                     class="hover:text-accent transition-colors"
                   >
-                    {item.data.title}
+                    {subtitle ? (
+                      <>
+                        <span class="sr-only">{shortName} — </span>
+                        {subtitle}
+                      </>
+                    ) : (
+                      item.data.title
+                    )}
                   </a>
                 </h3>
                 <p class="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
@@ -184,7 +193,7 @@ const highlightedExploration = [
         actionHref={localizePath('/journey', lang)}
         actionLabel={ui.home.nowAction}
       />
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {currentFocusItems.slice(0, 5).map((item) => (
           <div class="border-t-2 border-border-strong pt-4">
             <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium">

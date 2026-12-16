@@ -25,6 +25,9 @@ export interface UiDictionary {
   languageToggle: {
     label: string;
   };
+  seo: {
+    ogImageAlt: string;
+  };
   common: {
     skipToContent: string;
     readMore: string;
@@ -39,8 +42,16 @@ export interface UiDictionary {
   };
   home: {
     heroEyebrow: string;
+    roleSubtitle: string;
     heroPrimaryCta: string;
     heroSecondaryCta: string;
+    identityPanelAria: string;
+    identityLinks: {
+      buildLabel: string;
+      exploreLabel: string;
+      exploreDetail: string;
+      thinkLabel: string;
+    };
     dimensionsEyebrow: string;
     dimensionsTitle: string;
     dimensionsDesc: string;
@@ -163,6 +174,7 @@ export interface UiDictionary {
     connectionsTitle: string;
     connectedTopicsLabel: string;
     connectedJournalLabel: string;
+    conceptualFlowCaption: string;
   };
   journal: {
     metaTitle: string;
@@ -247,6 +259,9 @@ export const en: UiDictionary = {
   languageToggle: {
     label: 'Language selection',
   },
+  seo: {
+    ogImageAlt: 'Rahmat Ilyas — Work, exploration and personal growth',
+  },
   common: {
     skipToContent: 'Skip to main content',
     readMore: 'Read more',
@@ -261,8 +276,16 @@ export const en: UiDictionary = {
   },
   home: {
     heroEyebrow: 'Personal Identity & Growth',
+    roleSubtitle: 'Full Stack Developer · Independent Learner',
     heroPrimaryCta: "Get to know me",
     heroSecondaryCta: "View my work",
+    identityPanelAria: 'Identity and focus',
+    identityLinks: {
+      buildLabel: 'Build',
+      exploreLabel: 'Explore',
+      exploreDetail: 'AI · IoT · Agriculture',
+      thinkLabel: 'Think',
+    },
     dimensionsEyebrow: "Identity",
     dimensionsTitle: 'Three interconnected dimensions',
     dimensionsDesc:
@@ -403,6 +426,7 @@ export const en: UiDictionary = {
     connectionsTitle: 'Knowledge Connections',
     connectedTopicsLabel: 'Exploration Topics',
     connectedJournalLabel: 'Related Journal Entries',
+    conceptualFlowCaption: 'Conceptual workflow (not a production architecture diagram)',
   },
   journal: {
     metaTitle: 'Journal & Knowledge',

@@ -2,7 +2,7 @@ name: Deploy Personal Site to GitHub Pages
 
 on:
   push:
-    branches: ["feat/portfolio-v2"]
+    branches: ["master", "feat/portfolio-v2"]
   workflow_dispatch:
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
           path: ./dist
 
   deploy:
-    if: github.ref == 'refs/heads/feat/portfolio-v2'
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/feat/portfolio-v2'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

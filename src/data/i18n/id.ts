@@ -27,6 +27,9 @@ export const id: UiDictionary = {
   languageToggle: {
     label: 'Pilihan bahasa',
   },
+  seo: {
+    ogImageAlt: 'Rahmat Ilyas — Karya, eksplorasi, dan pertumbuhan personal',
+  },
   common: {
     skipToContent: 'Langsung ke konten utama',
     readMore: 'Baca selengkapnya',
@@ -41,8 +44,16 @@ export const id: UiDictionary = {
   },
   home: {
     heroEyebrow: 'Identitas Personal & Pertumbuhan',
+    roleSubtitle: 'Full Stack Developer · Pembelajar Mandiri',
     heroPrimaryCta: "Kenali saya",
     heroSecondaryCta: "Lihat karya",
+    identityPanelAria: 'Identitas dan fokus',
+    identityLinks: {
+      buildLabel: 'Membangun',
+      exploreLabel: 'Mengeksplorasi',
+      exploreDetail: 'AI · IoT · Agrikultur',
+      thinkLabel: 'Memahami',
+    },
     dimensionsEyebrow: "Identitas",
     dimensionsTitle: 'Tiga dimensi yang saling terhubung',
     dimensionsDesc:
@@ -183,6 +194,7 @@ export const id: UiDictionary = {
     connectionsTitle: 'Koneksi Pengetahuan',
     connectedTopicsLabel: 'Topik Eksplorasi',
     connectedJournalLabel: 'Catatan Jurnal Terkait',
+    conceptualFlowCaption: 'Gambaran alur konseptual (bukan diagram arsitektur produksi)',
   },
   journal: {
     metaTitle: 'Jurnal & Pengetahuan',

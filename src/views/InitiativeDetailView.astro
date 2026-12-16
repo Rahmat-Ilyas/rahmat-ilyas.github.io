@@ -87,7 +87,7 @@ const connectedJournal = allJournal.filter((j) =>
         <div class="lg:col-span-8">
           {flow && (
             <figure class="mb-8">
-              <figcaption class="mb-3 text-sm text-ink-secondary">{lang === 'id' ? 'Gambaran alur konseptual (bukan diagram arsitektur produksi)' : 'Conceptual workflow (not a production architecture diagram)'}</figcaption>
+              <figcaption class="mb-3 text-sm text-ink-secondary">{ui.initiatives.conceptualFlowCaption}</figcaption>
               <ol class="case-flow">
                 {flow.map((step, index) => <li class="case-flow-step"><span class="font-mono text-xs text-accent block mb-2">{String(index + 1).padStart(2, '0')}</span>{step}</li>)}
               </ol>
