@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro sync && astro check"
+    "check": "astro sync && astro check",
+    "deploy": "npm run build && gh-pages -d dist --dotfiles"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "gh-pages": "^6.3.0",
     "typescript": "^5.8.0"
   }
 }

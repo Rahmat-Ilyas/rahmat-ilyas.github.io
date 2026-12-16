@@ -53,8 +53,9 @@ Use matching `slug` / `id` strings in `relatedTopics`, `relatedInitiatives`, and
 
 ## Deployment & Canonical Domain Migration
 
-Currently configured with `SITE_URL` defaulting to `https://rahmat-ilyas.github.io` in `astro.config.mjs`.
+Currently configured with `SITE_URL` defaulting to `https://rahmat-ilyas.my.id` in `astro.config.mjs` and `public/CNAME`.
 
-- **GitHub Pages:** `.github/workflows/deploy-pages.yml` builds and deploys automatically on push to `master`. To switch to a custom domain later, set repository variable `SITE_URL` (e.g., `https://yourdomain.com`), update `public/robots.txt`, and add `public/CNAME` if hosting on GitHub Pages.
+- **GitHub Pages (Direct Branch Deploy — no GitHub Actions required):** Run `npm run deploy` locally to build `dist/` (including `CNAME` and `.nojekyll`) and push it to the `gh-pages` branch, then set **Settings → Pages → Source** to `Deploy from a branch` (`gh-pages`, `/ (root)`).
+- **GitHub Pages (GitHub Actions):** `.github/workflows/deploy-pages.yml` builds and deploys automatically on push to `master` or `feat/portfolio-v2` when Actions are enabled.
 - **Firebase Hosting (Free Spark Plan):** `firebase.json` is preconfigured with `public: "dist"`, `cleanUrls: true`, and cache/security headers. Run `npm run build` then `npx firebase-tools deploy --only hosting`.
-- **Redirecting legacy addresses after custom domain launch:** Add permanent `301` rules to `"redirects"` in `firebase.json` (e.g., `{ "source": "**", "destination": "https://yourdomain.com/:splat", "type": 301 }`).
+- **Redirecting legacy addresses after custom domain launch:** Add permanent `301` rules to `"redirects"` in `firebase.json` (e.g., `{ "source": "**", "destination": "https://rahmat-ilyas.my.id/:splat", "type": 301 }`).
