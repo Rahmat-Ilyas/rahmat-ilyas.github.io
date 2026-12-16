@@ -1,0 +1,574 @@
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: journal-id
+    label: "Jurnal (Bahasa Indonesia)"
+    type: collection
+    path: src/content/journal/id
+    subfolders: false
+    filename: "{fields.title}.mdx"
+    view:
+      fields: [title, format, publicationState, publishedAt]
+      default:
+        sort: publishedAt
+        order: desc
+    fields:
+      - name: lang
+        type: string
+        hidden: true
+        default: id
+      - name: title
+        label: Judul
+        type: string
+        required: true
+      - name: summary
+        label: Ringkasan Singkat
+        type: text
+        required: true
+      - name: format
+        label: Format Tulisan
+        type: select
+        default: article
+        required: true
+        options:
+          values:
+            - { value: article, label: "Artikel Terpublikasi (Article)" }
+            - { value: insight, label: "Perspektif & Analisis (Insight)" }
+            - { value: learning-note, label: "Catatan Belajar (Learning Note)" }
+            - { value: open-question, label: "Pertanyaan Terbuka (Open Question)" }
+      - name: category
+        label: Kategori
+        type: select
+        default: "Personal Growth & Reflections"
+        required: true
+        options:
+          values:
+            - "Systems Thinking & Practical Execution"
+            - "Technology & Real-World Applications"
+            - "Agriculture & Agribusiness"
+            - "Entrepreneurship & Business"
+            - "Learning & Knowledge Communication"
+            - "Artificial Intelligence & Innovation"
+            - "Rural/Local Context & Technology"
+            - "Personal Growth & Reflections"
+            - "Decision Making"
+            - "Technology and Society"
+      - name: publicationState
+        label: Status Publikasi
+        type: select
+        default: draft
+        required: true
+        options:
+          values:
+            - { value: draft, label: "Draft (Belum tayang)" }
+            - { value: published, label: "Published (Tayang di situs)" }
+            - { value: archived, label: "Archived (Arsip publik)" }
+            - { value: private, label: "Private (Tidak tayang; repo tetap publik)" }
+      - name: epistemicLevel
+        label: Tingkat Kematangan / Klaim
+        type: select
+        default: Perspective
+        required: true
+        options:
+          values:
+            - "Perspective"
+            - "Learning"
+            - "Exploring"
+            - "Practical Experience"
+            - "Established Expertise"
+            - "Aspiring"
+      - name: publishedAt
+        label: Tanggal Publikasi
+        type: date
+        required: true
+      - name: coverImage
+        label: Foto Sampul (Opsional)
+        type: image
+      - name: coverImageAlt
+        label: Keterangan / Alt Foto Sampul
+        type: string
+      - name: relatedTopics
+        label: Topik Terkait
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai-and-intelligent-systems, label: "AI & Sistem Cerdas" }
+            - { value: automation-and-system-integration, label: "Otomatisasi & Integrasi (n8n)" }
+            - { value: infrastructure-and-networking, label: "Infrastruktur & Jaringan" }
+            - { value: hardware-and-iot, label: "Hardware & IoT (ESP32)" }
+            - { value: data-and-intelligent-applications, label: "Data & Aplikasi Cerdas" }
+            - { value: agriculture-and-agribusiness, label: "Agrikultur & Agribisnis" }
+            - { value: entrepreneurship-and-independent-building, label: "Kewirausahaan & Inisiatif Mandiri" }
+            - { value: learning-and-knowledge-communication, label: "Pembelajaran & Komunikasi" }
+            - { value: technology-economy-and-society, label: "Teknologi, Ekonomi & Masyarakat" }
+      - name: relatedInitiatives
+        label: Slug Inisiatif Terkait
+        type: string
+        list: true
+      - name: featured
+        label: Sorot di Beranda
+        type: boolean
+        default: false
+      - name: body
+        label: Isi Tulisan
+        type: rich-text
+
+  - name: initiatives-id
+    label: "Inisiatif & Studi Kasus (ID)"
+    type: collection
+    path: src/content/initiatives/id
+    subfolders: false
+    filename: "{fields.title}.mdx"
+    view:
+      fields: [title, kind, status, publicationState, updatedAt]
+      default:
+        sort: updatedAt
+        order: desc
+    fields:
+      - name: lang
+        type: string
+        hidden: true
+        default: id
+      - name: title
+        label: Judul Proyek / Eksperimen
+        type: string
+        required: true
+      - name: summary
+        label: Ringkasan Singkat
+        type: text
+        required: true
+      - name: kind
+        label: Jenis
+        type: select
+        default: experiment
+        required: true
+        options:
+          values:
+            - { value: case-study, label: "Studi Kasus (Case Study)" }
+            - { value: project, label: "Proyek (Project)" }
+            - { value: experiment, label: "Eksperimen (Experiment)" }
+            - { value: research, label: "Riset Mandiri (Research)" }
+      - name: category
+        label: Kategori
+        type: select
+        default: "Software & Technology"
+        required: true
+        options:
+          values:
+            - "Software & Technology"
+            - "AI & Automation"
+            - "Infrastructure & Hardware"
+            - "Agriculture & Agribusiness"
+            - "Entrepreneurship & Business"
+            - "Independent Research"
+            - "Community & Social Impact"
+            - "Other Experiments"
+      - name: status
+        label: Status Pengerjaan
+        type: select
+        default: Exploring
+        required: true
+        options:
+          values:
+            - "Idea"
+            - "Exploring"
+            - "Planning"
+            - "Experimenting"
+            - "In Development"
+            - "Active"
+            - "Completed"
+            - "On Hold"
+            - "Archived"
+      - name: publicationState
+        label: Status Publikasi
+        type: select
+        default: draft
+        required: true
+        options:
+          values:
+            - { value: draft, label: "Draft (Belum tayang)" }
+            - { value: published, label: "Published (Tayang di situs)" }
+            - { value: archived, label: "Archived (Arsip publik)" }
+            - { value: private, label: "Private (Tidak tayang; repo tetap publik)" }
+      - name: epistemicLevel
+        label: Tingkat Klaim
+        type: select
+        default: Exploring
+        required: true
+        options:
+          values:
+            - "Established Expertise"
+            - "Practical Experience"
+            - "Learning"
+            - "Exploring"
+            - "Aspiring"
+            - "Perspective"
+      - name: period
+        label: Periode
+        type: string
+        required: true
+      - name: updatedAt
+        label: Tanggal Pembaruan
+        type: date
+        required: true
+      - name: role
+        label: Peran (Opsional)
+        type: string
+      - name: organization
+        label: Organisasi / Konteks (Opsional)
+        type: string
+      - name: coverImage
+        label: Foto Dokumentasi / Sampul (Opsional)
+        type: image
+      - name: coverImageAlt
+        label: Keterangan / Alt Foto
+        type: string
+      - name: technologies
+        label: Teknologi / Perangkat
+        type: string
+        list: true
+      - name: relatedTopics
+        label: Topik Terkait
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai-and-intelligent-systems, label: "AI & Sistem Cerdas" }
+            - { value: automation-and-system-integration, label: "Otomatisasi & Integrasi (n8n)" }
+            - { value: infrastructure-and-networking, label: "Infrastruktur & Jaringan" }
+            - { value: hardware-and-iot, label: "Hardware & IoT (ESP32)" }
+            - { value: data-and-intelligent-applications, label: "Data & Aplikasi Cerdas" }
+            - { value: agriculture-and-agribusiness, label: "Agrikultur & Agribisnis" }
+            - { value: entrepreneurship-and-independent-building, label: "Kewirausahaan & Inisiatif Mandiri" }
+            - { value: learning-and-knowledge-communication, label: "Pembelajaran & Komunikasi" }
+            - { value: technology-economy-and-society, label: "Teknologi, Ekonomi & Masyarakat" }
+      - name: relatedJournal
+        label: Slug Jurnal Terkait
+        type: string
+        list: true
+      - name: evidence
+        label: Bukti Pendukung
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label Bukti
+            type: string
+            required: true
+          - name: type
+            label: Tipe Bukti
+            type: select
+            default: Observation
+            options:
+              values:
+                - "Metric"
+                - "System"
+                - "Repository"
+                - "Documentation"
+                - "Observation"
+          - name: detail
+            label: Keterangan
+            type: text
+            required: true
+          - name: url
+            label: URL (Opsional)
+            type: string
+      - name: featured
+        label: Sorot di Beranda
+        type: boolean
+        default: false
+      - name: body
+        label: Isi Dokumentasi / Catatan
+        type: rich-text
+
+  - name: journal-en
+    label: "Journal (English)"
+    type: collection
+    path: src/content/journal
+    subfolders: false
+    exclude:
+      - _templates.md
+    filename: "{fields.title}.mdx"
+    view:
+      fields: [title, format, publicationState, publishedAt]
+      default:
+        sort: publishedAt
+        order: desc
+    fields:
+      - name: lang
+        type: string
+        hidden: true
+        default: en
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: format
+        label: Format
+        type: select
+        default: article
+        required: true
+        options:
+          values:
+            - { value: article, label: "Published Article" }
+            - { value: insight, label: "Insight & Perspective" }
+            - { value: learning-note, label: "Learning Note" }
+            - { value: open-question, label: "Open Question" }
+      - name: category
+        label: Category
+        type: select
+        default: "Personal Growth & Reflections"
+        required: true
+        options:
+          values:
+            - "Systems Thinking & Practical Execution"
+            - "Technology & Real-World Applications"
+            - "Agriculture & Agribusiness"
+            - "Entrepreneurship & Business"
+            - "Learning & Knowledge Communication"
+            - "Artificial Intelligence & Innovation"
+            - "Rural/Local Context & Technology"
+            - "Personal Growth & Reflections"
+            - "Decision Making"
+            - "Technology and Society"
+      - name: publicationState
+        label: Publication State
+        type: select
+        default: draft
+        required: true
+        options:
+          values:
+            - { value: draft, label: "Draft" }
+            - { value: published, label: "Published" }
+            - { value: archived, label: "Archived" }
+            - { value: private, label: "Private (Excluded from site; repo stays public)" }
+      - name: epistemicLevel
+        label: Epistemic Level
+        type: select
+        default: Perspective
+        required: true
+        options:
+          values:
+            - "Perspective"
+            - "Learning"
+            - "Exploring"
+            - "Practical Experience"
+            - "Established Expertise"
+            - "Aspiring"
+      - name: publishedAt
+        label: Published Date
+        type: date
+        required: true
+      - name: coverImage
+        label: Cover Image (Optional)
+        type: image
+      - name: coverImageAlt
+        label: Cover Image Alt Text
+        type: string
+      - name: relatedTopics
+        label: Related Topics
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai-and-intelligent-systems, label: "AI & Intelligent Systems" }
+            - { value: automation-and-system-integration, label: "Automation & Integration (n8n)" }
+            - { value: infrastructure-and-networking, label: "Infrastructure & Networking" }
+            - { value: hardware-and-iot, label: "Hardware & IoT (ESP32)" }
+            - { value: data-and-intelligent-applications, label: "Data & Intelligent Apps" }
+            - { value: agriculture-and-agribusiness, label: "Agriculture & Agribusiness" }
+            - { value: entrepreneurship-and-independent-building, label: "Entrepreneurship & Independent Building" }
+            - { value: learning-and-knowledge-communication, label: "Learning & Communication" }
+            - { value: technology-economy-and-society, label: "Technology, Economy & Society" }
+      - name: relatedInitiatives
+        label: Related Initiative Slugs
+        type: string
+        list: true
+      - name: featured
+        label: Feature on Homepage
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: initiatives-en
+    label: "Initiatives & Case Studies (EN)"
+    type: collection
+    path: src/content/initiatives
+    subfolders: false
+    exclude:
+      - _experiment-template.mdx
+    filename: "{fields.title}.mdx"
+    view:
+      fields: [title, kind, status, publicationState, updatedAt]
+      default:
+        sort: updatedAt
+        order: desc
+    fields:
+      - name: lang
+        type: string
+        hidden: true
+        default: en
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: kind
+        label: Kind
+        type: select
+        default: experiment
+        required: true
+        options:
+          values:
+            - { value: case-study, label: "Case Study" }
+            - { value: project, label: "Project" }
+            - { value: experiment, label: "Experiment" }
+            - { value: research, label: "Independent Research" }
+      - name: category
+        label: Category
+        type: select
+        default: "Software & Technology"
+        required: true
+        options:
+          values:
+            - "Software & Technology"
+            - "AI & Automation"
+            - "Infrastructure & Hardware"
+            - "Agriculture & Agribusiness"
+            - "Entrepreneurship & Business"
+            - "Independent Research"
+            - "Community & Social Impact"
+            - "Other Experiments"
+      - name: status
+        label: Progress Status
+        type: select
+        default: Exploring
+        required: true
+        options:
+          values:
+            - "Idea"
+            - "Exploring"
+            - "Planning"
+            - "Experimenting"
+            - "In Development"
+            - "Active"
+            - "Completed"
+            - "On Hold"
+            - "Archived"
+      - name: publicationState
+        label: Publication State
+        type: select
+        default: draft
+        required: true
+        options:
+          values:
+            - { value: draft, label: "Draft" }
+            - { value: published, label: "Published" }
+            - { value: archived, label: "Archived" }
+            - { value: private, label: "Private (Excluded from site; repo stays public)" }
+      - name: epistemicLevel
+        label: Epistemic Level
+        type: select
+        default: Exploring
+        required: true
+        options:
+          values:
+            - "Established Expertise"
+            - "Practical Experience"
+            - "Learning"
+            - "Exploring"
+            - "Aspiring"
+            - "Perspective"
+      - name: period
+        label: Period
+        type: string
+        required: true
+      - name: updatedAt
+        label: Updated Date
+        type: date
+        required: true
+      - name: role
+        label: Role (Optional)
+        type: string
+      - name: organization
+        label: Organization / Context (Optional)
+        type: string
+      - name: coverImage
+        label: Cover / Documentation Photo (Optional)
+        type: image
+      - name: coverImageAlt
+        label: Cover Photo Alt Text
+        type: string
+      - name: technologies
+        label: Technologies & Tools
+        type: string
+        list: true
+      - name: relatedTopics
+        label: Related Topics
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai-and-intelligent-systems, label: "AI & Intelligent Systems" }
+            - { value: automation-and-system-integration, label: "Automation & Integration (n8n)" }
+            - { value: infrastructure-and-networking, label: "Infrastructure & Networking" }
+            - { value: hardware-and-iot, label: "Hardware & IoT (ESP32)" }
+            - { value: data-and-intelligent-applications, label: "Data & Intelligent Apps" }
+            - { value: agriculture-and-agribusiness, label: "Agriculture & Agribusiness" }
+            - { value: entrepreneurship-and-independent-building, label: "Entrepreneurship & Independent Building" }
+            - { value: learning-and-knowledge-communication, label: "Learning & Communication" }
+            - { value: technology-economy-and-society, label: "Technology, Economy & Society" }
+      - name: relatedJournal
+        label: Related Journal Slugs
+        type: string
+        list: true
+      - name: evidence
+        label: Supporting Evidence
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Evidence Label
+            type: string
+            required: true
+          - name: type
+            label: Evidence Type
+            type: select
+            default: Observation
+            options:
+              values:
+                - "Metric"
+                - "System"
+                - "Repository"
+                - "Documentation"
+                - "Observation"
+          - name: detail
+            label: Detail
+            type: text
+            required: true
+          - name: url
+            label: URL (Optional)
+            type: string
+      - name: featured
+        label: Feature on Homepage
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text

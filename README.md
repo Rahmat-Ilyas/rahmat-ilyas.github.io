@@ -36,6 +36,17 @@ npm run build
 
 ## Content Authoring Workflow
 
+### Visual CMS Panel (Pages CMS)
+This repository includes `.pages.yml` for **Pages CMS** (no backend or database required):
+1. Open **[https://app.pagescms.org](https://app.pagescms.org)** and sign in with GitHub.
+2. Select repository `Rahmat-Ilyas/rahmat-ilyas.github.io` and active branch (`feat/portfolio-v2` or `master`).
+3. Create or edit entries in **Jurnal (Bahasa Indonesia)**, **Inisiatif & Studi Kasus (ID)**, **Journal (English)**, or **Initiatives & Case Studies (EN)**, and upload photos directly to `public/images/uploads/` (saved as `/images/uploads/...`).
+4. Click **Save** (Pages CMS commits the `.mdx` and image files directly to GitHub).
+5. If deploying manually via `gh-pages`, pull the new commit locally and publish:
+   ```bash
+   git pull origin feat/portfolio-v2 && npm run deploy
+   ```
+
 ### 1. Publishing or Drafting Journal Entries & Initiatives
 Every `.mdx` file in `src/content/initiatives/` and `src/content/journal/` supports `publicationState`:
 - `private` — Excluded from listings and static pages, **not confidential**: every committed file in this public repository is publicly readable, including history. Keep sensitive/private notes outside this repo.

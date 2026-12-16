@@ -85,6 +85,21 @@ const connectedJournal = allJournal.filter((j) =>
 
       <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div class="lg:col-span-8">
+          {entry.data.coverImage && (
+            <figure class="mb-8 border border-border bg-surface/40 overflow-hidden">
+              <img
+                src={entry.data.coverImage}
+                alt={entry.data.coverImageAlt || entry.data.title}
+                loading="lazy"
+                class="w-full h-auto max-h-[28rem] object-cover"
+              />
+              {entry.data.coverImageAlt && (
+                <figcaption class="px-4 py-2.5 text-xs font-mono text-ink-muted hairline-t">
+                  {entry.data.coverImageAlt}
+                </figcaption>
+              )}
+            </figure>
+          )}
           {flow && (
             <figure class="mb-8">
               <figcaption class="mb-3 text-sm text-ink-secondary">{ui.initiatives.conceptualFlowCaption}</figcaption>
