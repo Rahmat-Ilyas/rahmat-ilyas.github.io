@@ -44,7 +44,7 @@ export const id: UiDictionary = {
   },
   home: {
     heroEyebrow: 'Identitas Personal & Pertumbuhan',
-    roleSubtitle: 'Full Stack Developer · Pembelajar Mandiri',
+    roleSubtitle: 'Full Stack Developer · Sistem, Teknologi & Eksplorasi Dunia Nyata',
     heroPrimaryCta: "Kenali saya",
     heroSecondaryCta: "Lihat karya",
     identityPanelAria: 'Identitas dan fokus',

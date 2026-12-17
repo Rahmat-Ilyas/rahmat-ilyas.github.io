@@ -276,7 +276,7 @@ export const en: UiDictionary = {
   },
   home: {
     heroEyebrow: 'Personal Identity & Growth',
-    roleSubtitle: 'Full Stack Developer · Independent Learner',
+    roleSubtitle: 'Full Stack Developer · Systems, Technology & Real-World Exploration',
     heroPrimaryCta: "Get to know me",
     heroSecondaryCta: "View my work",
     identityPanelAria: 'Identity and focus',

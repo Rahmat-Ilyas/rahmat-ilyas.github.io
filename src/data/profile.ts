@@ -49,7 +49,7 @@ const profileEn = {
   coreConcept:
     'Rahmat Ilyas, full-stack developer from Makassar. Laravel and Vue.js portfolio, technology and agriculture exploration, and personal learning notes.',
   corePhilosophy:
-    'More than a profession. A continuous journey of learning, thinking, building, and becoming.',
+    'Building software systems, understanding how real-world systems work, and growing across disciplines.',
   finalStatement:
     "I don't define myself only by what I do today, but also by what I learn, what I build, what I believe in, how I think, and what I strive to become.",
   introLead:
@@ -253,7 +253,7 @@ const profileId: typeof profileEn = {
   coreConcept:
     'Rahmat Ilyas, pengembang Full Stack dari Makassar. Portofolio Laravel dan Vue.js, eksplorasi teknologi, agrikultur, serta catatan belajar dan pemikiran.',
   corePhilosophy:
-    'Lebih dari sekadar profesi. Sebuah perjalanan berkelanjutan dalam belajar, berpikir, membangun, dan bertumbuh.',
+    'Membangun sistem perangkat lunak, memahami cara kerja dunia nyata, dan terus bertumbuh lintas disiplin.',
   finalStatement:
     'Saya tidak mendefinisikan diri hanya dari apa yang saya kerjakan hari ini, tetapi juga dari apa yang saya pelajari, bangun, yakini, cara saya berpikir, dan arah yang terus saya perjuangkan.',
   introLead:
